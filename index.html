@@ -3,984 +3,865 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PY//ТРЕНАЖЁР по материалам Metanit</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800&family=Golos+Text:wght@400;500;600;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<title>Python Тренажёр</title>
 <style>
-:root{--paper:#f4f2ec; --ink:#1c2430; --panel:#0e1520; --panel2:#141d2b;
-  --amber:#ffb800; --amber-d:#c88f00; --teal:#17b3a6; --coral:#ff5d4d;
-  --sky:#4da3ff; --green:#2fae6f; --line:#cfc9ba; --muted:#6b6f78;
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Segoe UI',Tahoma,sans-serif;
+  background:#ece3d0;
+  background-image:
+    radial-gradient(ellipse at 20% 10%,rgba(232,168,56,.08) 0%,transparent 50%),
+    radial-gradient(ellipse at 80% 90%,rgba(42,138,128,.06) 0%,transparent 50%);
+  color:#2d1f14;
+  line-height:1.7;
+  padding:20px;
 }
-*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
-body{font-family:'Golos Text',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
-::selection{background:var(--yellow);color:#141408}
-.bg-grid{position:fixed;inset:0;z-index:-3;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.055) 1px,transparent 1.3px);background-size:24px 24px}
-.bg-tint{position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(640px 440px at 6% -6%,rgba(255,212,59,.09),transparent 70%),radial-gradient(720px 540px at 102% 102%,rgba(75,139,190,.13),transparent 70%)}
-.topbar{position:sticky;top:0;z-index:60;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 26px;background:rgba(13,20,32,.9);backdrop-filter:blur(6px);border-bottom:1.5px solid var(--line2)}
-.logo{font-family:'Unbounded';font-weight:800;font-size:19px;letter-spacing:.5px;cursor:pointer;user-select:none;display:flex;align-items:center;gap:8px}
-.logo b{color:var(--yellow)}.logo .dot{width:9px;height:9px;border-radius:50%;background:var(--blue);animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
-.hprog{display:flex;align-items:center;gap:12px;font-family:'JetBrains Mono';font-size:12px;color:var(--muted);white-space:nowrap}
-.hbar{width:150px;height:12px;border:1.5px solid var(--line2);border-radius:6px;background:var(--deep);overflow:hidden}
-.hbar i{display:block;height:100%;background:repeating-linear-gradient(-45deg,var(--yellow),var(--yellow) 6px,#ffe27a 6px,#ffe27a 12px);width:0%;transition:width .6s}
-.wrap{max-width:1060px;margin:0 auto;padding:36px 24px 100px}
-.btn{font-family:'Golos Text';font-weight:600;font-size:15px;border:2px solid var(--line2);border-radius:9px;background:var(--panel2);color:var(--ink);padding:11px 20px;cursor:pointer;box-shadow:3px 3px 0 #060b13;transition:.13s;display:inline-flex;align-items:center;gap:8px}
-.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #060b13;border-color:var(--yellow)}
-.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #060b13}
-.btn.yellow{background:var(--yellow);color:#1c1a08;border-color:var(--yellow)}
-.btn.sm{font-size:13px;padding:7px 14px;box-shadow:2px 2px 0 #060b13}
-.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
-.dash-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:26px;align-items:start;margin-bottom:44px}
-.term{background:var(--deep);color:#cfe0f2;border:1.5px solid var(--line2);border-radius:13px;box-shadow:9px 9px 0 rgba(0,0,0,.35);overflow:hidden}
-.term-h{display:flex;align-items:center;gap:8px;padding:11px 15px;background:var(--panel);border-bottom:1px solid var(--line)}
-.term-h i{width:11px;height:11px;border-radius:50%}
-.term-h i:nth-child(1){background:var(--coral)}.term-h i:nth-child(2){background:var(--yellow)}.term-h i:nth-child(3){background:var(--green)}
-.term-h span{margin-left:auto;font-family:'JetBrains Mono';font-size:11px;color:var(--muted)}
-.term-b{padding:20px 22px;font-family:'JetBrains Mono';font-size:13.5px;line-height:2;min-height:172px}
-.tl .pr{color:var(--yellow);margin-right:9px}.tl .pr.alt{color:#7fb2e5}
-.caret{display:inline-block;width:8px;height:15px;background:var(--yellow);vertical-align:-2px;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.term-cta{padding:0 22px 20px;opacity:0;transform:translateY(6px);transition:.5s}
-.term-cta.show{opacity:1;transform:none}
-.howto{background:var(--panel);border:1.5px solid var(--line2);border-radius:13px;box-shadow:9px 9px 0 rgba(75,139,190,.2);padding:20px 22px}
-.howto h3{font-family:'JetBrains Mono';font-size:11px;letter-spacing:2.5px;color:var(--yellow);margin-bottom:14px}
-.howto li{list-style:none;display:flex;gap:11px;font-size:13.5px;line-height:1.45;padding:8px 0;border-top:1px dashed var(--line2)}
-.howto li:first-of-type{border-top:none}
-.howto em{font-style:normal;font-family:'JetBrains Mono';font-size:15px}
-.howto b{color:var(--yellow);font-weight:600}
-.syl-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px;margin-bottom:6px}
-.syl-head h2{font-family:'Unbounded';font-weight:800;font-size:clamp(22px,3.4vw,30px)}
-.syl-head span{font-family:'JetBrains Mono';font-size:12px;color:var(--muted)}
-.row{display:grid;grid-template-columns:86px 1fr auto 34px;gap:20px;align-items:center;padding:18px 14px;border-top:1.5px solid var(--line2);cursor:pointer;transition:.2s}
-.rows .row:last-child{border-bottom:1.5px solid var(--line2)}
-.row:hover{background:rgba(255,212,59,.06);transform:translateX(7px)}
-.row .rn{font-family:'Unbounded';font-weight:800;font-size:32px;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--line2);transition:.25s}
-.row:hover .rn{color:var(--yellow);-webkit-text-stroke:1.5px var(--yellow)}
-.row.done .rn{color:var(--green);-webkit-text-stroke:1.5px var(--green)}
-.row h4{font-size:18px;font-weight:800;letter-spacing:-.2px}
-.row p{font-size:13px;color:var(--muted);margin-top:2px}
-.rmeta{display:flex;flex-direction:column;gap:7px;align-items:flex-end}
-.chip{font-family:'JetBrains Mono';font-size:11px;border:1.5px solid var(--line2);border-radius:6px;padding:2px 8px;background:var(--panel);white-space:nowrap;color:var(--muted)}
-.chip b{font-weight:600;color:var(--ink)}.chip.ok{border-color:var(--green);color:#8fd8b4}
-.stamp{font-family:'JetBrains Mono';font-size:10px;letter-spacing:1px;color:var(--green);border:2px solid var(--green);border-radius:5px;padding:2px 7px;transform:rotate(-6deg);display:none;animation:popIn .4s}
-.row.done .stamp{display:inline-block}
-.row .arr{font-size:22px;color:var(--muted);transition:.2s}
-.row:hover .arr{transform:translateX(5px);color:var(--yellow)}
-.back{font-family:'JetBrains Mono';font-size:13px;background:none;border:none;cursor:pointer;color:var(--muted);padding:6px 0;margin-bottom:18px;border-bottom:2px solid transparent;transition:.2s}
-.back:hover{color:var(--yellow);border-color:var(--yellow)}
-.ch-head{display:flex;gap:26px;align-items:flex-start;border-bottom:2px solid var(--line2);padding-bottom:26px;margin-bottom:6px}
-.ch-num{font-family:'Unbounded';font-weight:800;font-size:clamp(56px,9vw,104px);line-height:.85;color:transparent;-webkit-text-stroke:2px var(--line2);flex-shrink:0}
-.ch-head.done .ch-num{-webkit-text-stroke:2px var(--green)}
-.ch-tt h1{font-family:'Unbounded';font-weight:700;font-size:clamp(22px,3.6vw,34px);line-height:1.15;margin-bottom:8px}
-.ch-tt .tag{font-size:15.5px;color:var(--muted);margin-bottom:14px}
-.ch-chips{display:flex;gap:9px;flex-wrap:wrap}
-.sec{display:grid;grid-template-columns:140px 1fr;gap:30px;padding:42px 0;border-bottom:1.5px dashed var(--line2)}
-.sec-label{position:sticky;top:86px;align-self:start}
-.sec-label .sidx{display:block;font-family:'Unbounded';font-weight:800;font-size:26px;color:var(--yellow)}
-.sec-label .sname{font-family:'JetBrains Mono';font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted)}
-.blk>*{margin-bottom:14px}.blk p{font-size:16.5px;line-height:1.7;max-width:74ch}
-.blk strong{font-weight:700;background:linear-gradient(transparent 62%,rgba(255,212,59,.35) 62%)}
-.blk h4{font-family:'Unbounded';font-weight:600;font-size:17px;margin:28px 0 12px;display:flex;align-items:center;gap:10px}
-.blk h4::before{content:'';width:11px;height:11px;background:var(--yellow);border-radius:2px;flex-shrink:0}
-.blk ul.tick{list-style:none;max-width:74ch}.blk ul.tick li{padding:5px 0 5px 26px;position:relative;font-size:15.5px}
-.blk ul.tick li::before{content:'▸';position:absolute;left:4px;color:var(--yellow);font-weight:700}
-.blk code{font-family:'JetBrains Mono';font-size:.9em;background:var(--panel2);border:1px solid var(--line2);border-radius:5px;padding:1px 6px;color:#ffe27a}
-.code{background:var(--deep);color:#dbe4ee;border:1.5px solid var(--line2);border-radius:11px;box-shadow:6px 6px 0 rgba(0,0,0,.35);margin:20px 0;overflow:hidden}
-.code-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 14px;background:var(--panel);border-bottom:1px solid var(--line)}
-.code-h span{font-family:'JetBrains Mono';font-size:11.5px;color:var(--muted)}
-.cbtn{font-family:'JetBrains Mono';font-size:11px;background:none;border:1.5px solid var(--line2);color:var(--muted);border-radius:6px;padding:3px 10px;cursor:pointer;transition:.2s}
-.cbtn:hover{border-color:var(--yellow);color:var(--yellow)}
-.code pre{padding:16px 18px;font-family:'JetBrains Mono';font-size:13.5px;line-height:1.65;overflow-x:auto}
-.k{color:#ffb84d}.s{color:#9ece6a}.n{color:#6ec1ff}.c{color:#5b6b80;font-style:italic}.f{color:#ffd166}
-.out{margin:0 14px 14px;border:1.5px dashed var(--line2);border-radius:8px;padding:10px 14px;font-family:'JetBrains Mono';font-size:12.5px;line-height:1.7;color:#9adcc0;white-space:pre-wrap;display:none}
-.out.show{display:block;animation:popIn .35s}
-@keyframes popIn{from{opacity:0;transform:scale(.94) translateY(6px)}to{opacity:1;transform:none}}
-@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-.note{display:grid;grid-template-columns:30px 1fr;gap:12px;padding:14px 16px;border-radius:10px;border:1.5px solid;margin:20px 0;max-width:74ch}
-.note .ic{font-size:19px;line-height:1.3}.note b{display:block;font-size:14.5px;margin-bottom:3px}
-.note p{font-size:14px;line-height:1.6;margin:0!important}
-.note.tip{border-color:var(--blue);background:rgba(75,139,190,.12)}
-.note.warn{border-color:var(--coral);background:rgba(255,107,94,.1)}
-.note.fact{border-color:var(--yellow-d);background:rgba(255,212,59,.08)}
-.tblwrap{overflow-x:auto;margin:20px 0}
-.tbl{width:100%;border-collapse:collapse;font-size:14.5px;border:1.5px solid var(--line2);min-width:480px}
-.tbl th{background:var(--panel2);color:var(--yellow);font-family:'JetBrains Mono';font-size:11.5px;letter-spacing:1px;text-transform:uppercase;padding:10px 13px;text-align:left}
-.tbl td{padding:10px 13px;border-top:1.5px solid var(--line);vertical-align:top}
-.tbl tr:nth-child(even) td{background:rgba(255,255,255,.025)}.tbl code{font-family:'JetBrains Mono';font-size:.9em;color:#ffe27a}
-.ex{border:1.5px solid var(--line2);border-radius:13px;background:var(--panel);margin:24px 0;box-shadow:6px 6px 0 rgba(0,0,0,.3);overflow:hidden;max-width:760px}
-.ex-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 16px;background:var(--panel2);border-bottom:1.5px solid var(--line2)}
-.ex-h .no{font-family:'JetBrains Mono';font-size:11.5px;letter-spacing:1.5px;color:var(--muted)}
-.extype{font-family:'JetBrains Mono';font-size:10.5px;letter-spacing:1px;border-radius:5px;padding:2px 9px;border:1.5px solid}
-.ex-k-quiz{color:var(--yellow);border-color:var(--yellow-d);background:rgba(255,212,59,.08)}
-.ex-k-order{color:var(--sky);border-color:var(--blue);background:rgba(75,139,190,.12)}
-.ex-k-match{color:#7fd6a9;border-color:var(--green);background:rgba(63,185,127,.1)}
-.ex-k-input{color:var(--coral);border-color:var(--coral);background:rgba(255,107,94,.08)}
-.ex.done .ex-h{background:rgba(63,185,127,.14);border-bottom-color:var(--green)}
-.ex.done .extype{color:var(--green);border-color:var(--green)}
-.ex-b{padding:20px 22px}.ex-b .q{font-size:16px;font-weight:700;margin-bottom:6px;line-height:1.5}
-.opt{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:center;width:100%;text-align:left;border:1.5px solid var(--line2);border-radius:9px;padding:10px 13px;margin:9px 0;background:var(--deep);color:var(--ink);cursor:pointer;transition:.15s}
-.opt .key{font-family:'JetBrains Mono';font-size:12px;width:26px;height:26px;border:1.5px solid var(--line2);border-radius:6px;display:grid;place-items:center;color:var(--muted)}
-.opt:hover:not(:disabled){border-color:var(--yellow);transform:translateX(4px)}
-.opt.ok{border-color:var(--green);background:rgba(63,185,127,.14);font-weight:600}
-.opt.no{border-color:var(--coral);background:rgba(255,107,94,.12);animation:shake .35s}
-.opt:disabled{cursor:default;opacity:.65}.opt.ok:disabled,.opt.no:disabled{opacity:1}
-.fb{margin-top:14px;padding:12px 15px;border-radius:9px;font-size:14px;line-height:1.55;display:none;border:1.5px solid}
-.fb.show{display:block;animation:popIn .3s}
-.fb.good{background:rgba(63,185,127,.12);border-color:var(--green)}
-.fb.bad{background:rgba(255,107,94,.1);border-color:var(--coral)}
-.fb b{display:block;margin-bottom:3px;font-family:'JetBrains Mono';font-size:12px;letter-spacing:1px}
-.ord-col{display:flex;flex-direction:column;gap:8px;margin:14px 0}
-.slot{display:flex;gap:12px;align-items:center;border:1.5px dashed var(--line2);border-radius:9px;padding:9px 13px;min-height:46px;font-size:14px;transition:.2s}
-.slot .n{font-family:'JetBrains Mono';font-size:12px;color:var(--muted)}
-.slot.on{border-style:solid;border-color:var(--yellow-d);background:rgba(255,212,59,.07)}
-.slot .stxt{cursor:pointer;font-weight:600}
-.slot.err{border-color:var(--coral);background:rgba(255,107,94,.1)}
-.slot.ok{border-color:var(--green);background:rgba(63,185,127,.12)}
-.pool{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}
-.chipx{border:1.5px solid var(--line2);background:var(--panel2);color:var(--ink);border-radius:9px;padding:8px 13px;font-family:'Golos Text';font-size:13.5px;cursor:pointer;box-shadow:2px 2px 0 #060b13;transition:.15s}
-.chipx:hover{transform:translate(-1px,-2px);box-shadow:3px 4px 0 #060b13;border-color:var(--yellow)}
-.exbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;align-items:center}
-.linkbtn{background:none;border:none;font-family:'JetBrains Mono';font-size:12px;cursor:pointer;text-decoration:underline;color:var(--muted)}
-.linkbtn:hover{color:var(--coral)}
-.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:14px}
-.mt button{border:1.5px solid var(--line2);border-radius:9px;padding:11px 12px;background:var(--deep);color:var(--ink);font-family:'Golos Text';font-size:13.5px;cursor:pointer;transition:.15s;text-align:left;line-height:1.45;white-space:pre-line}
-.mt button:hover:not(.locked):not(.mh){border-color:var(--yellow);transform:translateY(-2px)}
-.mt button.sel{border-color:var(--yellow);background:rgba(255,212,59,.1)}
-.mt button.locked{cursor:default;font-weight:600}
-.mt button.errm{animation:shake .35s;border-color:var(--coral)}
-.mt .mh{font-family:'JetBrains Mono';font-size:10.5px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;border:none!important;background:none!important;cursor:default;padding:0 2px!important}
-.ans-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}
-.ans{font-family:'JetBrains Mono';font-size:15px;border:1.5px solid var(--line2);border-radius:9px;padding:10px 14px;width:230px;background:var(--deep);color:var(--ink)}
-.ans:focus{outline:2px solid rgba(255,212,59,.6)}
-.ans.okb{border-color:var(--green);background:rgba(63,185,127,.12)}
-.ans.nob{border-color:var(--coral);background:rgba(255,107,94,.1);animation:shake .35s}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:18px;margin:20px 0}
-.c3d{perspective:1000px;height:175px;cursor:pointer}
-.c3d-in{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.3,.9,.4,1);transform-style:preserve-3d}
-.c3d.flip .c3d-in{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;border:1.5px solid var(--line2);border-radius:11px;padding:16px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:9px}
-.face.fr{background:var(--panel);box-shadow:5px 5px 0 rgba(0,0,0,.3)}
-.face.fr .qm{font-family:'Unbounded';font-weight:800;font-size:26px;color:var(--yellow)}
-.face.fr .ft{font-weight:800;font-size:16.5px}
-.face.fr .hint{font-family:'JetBrains Mono';font-size:10px;color:var(--muted);letter-spacing:1.5px}
-.face.bk{background:var(--yellow);color:#1c1a08;transform:rotateY(180deg);font-size:13.5px;line-height:1.55;font-weight:600;border-color:var(--yellow-d)}
-.c3d:hover .face.fr{border-color:var(--yellow)}
-.pnav{display:flex;justify-content:space-between;gap:16px;margin-top:46px}
-.pnav .btn{flex-direction:column;align-items:flex-start;gap:2px;flex:1;max-width:330px}
-.pnav .pn-l{font-family:'JetBrains Mono';font-size:10.5px;letter-spacing:2px;opacity:.6}
-.pnav .pn-t{font-size:14.5px}
-.pnav .btn.next{align-items:flex-end;text-align:right}
-.rail{position:fixed;left:16px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:5px;z-index:55;max-height:82vh;overflow-y:auto;padding:4px}
-.rail button{font-family:'JetBrains Mono';font-size:10.5px;width:40px;height:28px;border:1.5px solid var(--line2);background:var(--panel);border-radius:7px;cursor:pointer;transition:.18s;position:relative;color:var(--muted)}
-.rail button:hover{background:rgba(255,212,59,.15);color:var(--ink);transform:translateX(3px)}
-.rail button.cur{background:var(--yellow);color:#1c1a08;border-color:var(--yellow);font-weight:700}
-.rail button.rdone::after{content:'';position:absolute;top:-3px;right:-3px;width:9px;height:9px;border-radius:50%;background:var(--green);border:1.5px solid var(--bg)}
-.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,80px);background:var(--panel);color:var(--ink);font-family:'JetBrains Mono';font-size:13px;padding:13px 22px;border-radius:10px;border:1.5px solid var(--green);z-index:90;transition:transform .4s;pointer-events:none;white-space:nowrap;box-shadow:6px 6px 0 rgba(0,0,0,.4)}
-.toast.show{transform:translate(-50%,0)}
-.ovl{position:fixed;inset:0;background:rgba(5,9,16,.82);display:none;place-items:center;z-index:100;overflow:hidden}
-.ovl.show{display:grid}
-.modal{background:var(--panel);border:2px solid var(--line2);border-radius:15px;padding:40px 38px;max-width:460px;text-align:center;box-shadow:12px 12px 0 rgba(0,0,0,.5);animation:popIn .45s;position:relative;z-index:2}
-.modal .big{font-size:52px;margin-bottom:6px}.modal h2{font-family:'Unbounded';font-weight:800;font-size:24px;margin-bottom:10px;color:var(--yellow)}
-.modal p{font-size:14.5px;color:var(--muted);margin-bottom:22px}
-.modal .mrow{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.conf{position:absolute;top:-6vh;width:10px;height:15px;animation:fall linear forwards;z-index:1}
-@keyframes fall{to{transform:translateY(115vh) rotate(760deg)}}
-.rv{opacity:0;transform:translateY(20px);transition:opacity .55s,transform .55s}.rv.in{opacity:1;transform:none}
-footer{border-top:1.5px solid var(--line2);padding:22px 26px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-family:'JetBrains Mono';font-size:12px;color:var(--muted)}
-footer button{background:none;border:none;font-family:inherit;font-size:inherit;color:var(--muted);cursor:pointer;text-decoration:underline}
-footer button:hover{color:var(--coral)}
-footer a{color:var(--sky);text-decoration:none}footer a:hover{text-decoration:underline}
-@media(max-width:1180px){.rail{display:none}}
-@media(max-width:960px){.dash-grid{grid-template-columns:1fr}.sec{grid-template-columns:1fr;gap:14px}.sec-label{position:static;display:flex;align-items:baseline;gap:12px}.ch-head{flex-direction:column;gap:10px}}
-@media(max-width:700px){.row{grid-template-columns:56px 1fr;row-gap:8px}.row .rn{font-size:24px}.rmeta{grid-column:2;flex-direction:row;align-items:center;flex-wrap:wrap}.row .arr{display:none}.mt{grid-template-columns:1fr}.pnav{flex-direction:column}.pnav .btn{max-width:none}.hprog .hbar{width:90px}}
+.container{max-width:1000px;margin:0 auto}
+.progress{
+  background:#f7eed8;
+  padding:16px;
+  border-radius:8px;
+  margin-bottom:20px;
+  position:sticky;
+  top:10px;
+  z-index:100;
+  border:2px solid #4a3828;
+  box-shadow:4px 4px 0 rgba(45,31,20,.2);
+}
+.progress-bar{height:24px;background:#e2d6bc;border-radius:12px;overflow:hidden;margin-top:8px;box-shadow:inset 0 1px 2px rgba(45,31,20,.15)}
+.progress-fill{
+  height:100%;
+  background:linear-gradient(90deg,#e8a838,#f5cc6e);
+  width:0%;
+  transition:width .6s;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#2d1f14;
+  font-weight:bold;
+  font-size:14px;
+}
+.topic{
+  background:#f7eed8;
+  border:2px solid #4a3828;
+  border-radius:8px;
+  padding:24px;
+  margin-bottom:24px;
+  box-shadow:5px 5px 0 rgba(45,31,20,.15);
+}
+.topic h2{color:#b8841f;margin-bottom:8px;font-size:26px}
+.topic-tag{color:#7a6a52;font-size:14px;margin-bottom:20px;font-style:italic}
+.section{margin:28px 0}
+.section-title{
+  color:#b8841f;
+  font-size:20px;
+  margin-bottom:14px;
+  font-weight:600;
+  border-bottom:2px solid #4a3828;
+  padding-bottom:6px;
+}
+p{margin-bottom:12px}
+code{
+  background:#f0e4c8;
+  padding:2px 7px;
+  border-radius:4px;
+  font-family:'Consolas',monospace;
+  color:#b8841f;
+  font-size:14px;
+  border:1px solid #c8b896;
+}
+pre{
+  background:#3a2a1e;
+  padding:16px;
+  border-radius:6px;
+  overflow-x:auto;
+  margin:14px 0;
+  border:2px solid #1f140a;
+  box-shadow:3px 3px 0 rgba(45,31,20,.25);
+}
+pre code{background:none;padding:0;color:#e8d8b8;display:block;line-height:1.5;border:none}
+ul{padding-left:24px;margin-bottom:12px}
+li{margin-bottom:6px}
+.exercise{
+  background:#f0e4c8;
+  border:2px solid #4a3828;
+  border-radius:8px;
+  padding:20px;
+  margin:18px 0;
+  box-shadow:3px 3px 0 rgba(45,31,20,.15);
+}
+.exercise h3{color:#3f6e8f;margin-bottom:12px;font-size:16px}
+.question{font-size:16px;margin-bottom:14px;line-height:1.6}
+.options{display:grid;gap:10px;margin:14px 0}
+.option{
+  background:#f7eed8;
+  border:2px solid #c8b896;
+  padding:14px;
+  border-radius:6px;
+  cursor:pointer;
+  transition:all .2s;
+  font-size:15px;
+  color:#2d1f14;
+}
+.option:hover:not(.disabled){border-color:#b8841f;transform:translateX(6px);background:#e2d6bc}
+.option.correct{border-color:#4a8c5c;background:#dde8e0;font-weight:bold}
+.option.wrong{border-color:#d85a4a;background:#f5e1dd;animation:shake .4s}
+.option.disabled{cursor:not-allowed;opacity:.7}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.feedback{margin-top:14px;padding:14px;border-radius:6px;display:none;line-height:1.6;color:#2d1f14}
+.feedback.show{display:block;animation:fadeIn .3s}
+.feedback.good{background:#dde8e0;border-left:4px solid #4a8c5c}
+.feedback.bad{background:#f5e1dd;border-left:4px solid #d85a4a}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.input-row{display:flex;gap:10px;align-items:center;margin:14px 0}
+.text-input{
+  background:#f7eed8;
+  border:2px solid #4a3828;
+  padding:12px;
+  border-radius:6px;
+  color:#2d1f14;
+  font-size:16px;
+  flex:1;
+  font-family:monospace;
+}
+.text-input:focus{outline:none;border-color:#e8a838;box-shadow:0 0 0 3px rgba(232,168,56,.3)}
+.btn{
+  background:#e8a838;
+  color:#2d1f14;
+  border:2px solid #b8841f;
+  padding:12px 24px;
+  border-radius:6px;
+  cursor:pointer;
+  font-weight:bold;
+  font-size:15px;
+  transition:all .2s;
+  box-shadow:2px 2px 0 rgba(45,31,20,.2);
+}
+.btn:hover{background:#f5cc6e;transform:translateY(-2px);box-shadow:3px 3px 0 rgba(45,31,20,.2)}
+.btn:active{transform:translateY(0);box-shadow:1px 1px 0 rgba(45,31,20,.2)}
+.btn-secondary{background:#4a3828;color:#f7eed8;border-color:#2d1f14}
+.btn-secondary:hover{background:#5a4530}
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin:14px 0;
+  background:#f7eed8;
+  border-radius:6px;
+  overflow:hidden;
+  border:2px solid #4a3828;
+}
+th,td{padding:12px;text-align:left;border-bottom:1px solid #c8b896;color:#2d1f14}
+th{background:#4a3828;color:#f7eed8;font-weight:600}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f0e4c8}
+.note{padding:14px;margin:14px 0;border-radius:6px;line-height:1.6;color:#2d1f14}
+.note.tip{background:#dde8e0;border-left:4px solid #4a8c5c}
+.note.warn{background:#f5e1dd;border-left:4px solid #d85a4a}
+.note.info{background:#dde8f2;border-left:4px solid #5a8fb8}
+.hack-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:14px 0}
+.card{
+  background:#f7eed8;
+  border:2px solid #4a3828;
+  border-radius:8px;
+  padding:20px;
+  cursor:pointer;
+  min-height:120px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  transition:all .3s;
+  position:relative;
+  box-shadow:3px 3px 0 rgba(45,31,20,.15);
+}
+.card:hover{border-color:#b8841f;transform:scale(1.02);background:#f0e4c8}
+.card.flipped{background:#e8a838;color:#2d1f14;border-color:#b8841f}
+.card-front{font-weight:600;font-size:16px}
+.card-back{display:none;font-weight:500}
+.card.flipped .card-front{display:none}
+.card.flipped .card-back{display:block}
+.card-hint{position:absolute;bottom:8px;right:10px;font-size:11px;color:#7a6a52}
+.card.flipped .card-hint{color:#2d1f14}
+.badge{
+  display:inline-block;
+  background:#e8a838;
+  color:#2d1f14;
+  padding:3px 10px;
+  border-radius:12px;
+  font-size:12px;
+  font-weight:bold;
+  margin-left:8px;
+  border:1px solid #b8841f;
+}
+.topic.done{border-color:#4a8c5c}
+.topic.done h2::after{content:" ✓";color:#4a8c5c}
 </style>
 </head>
 <body>
-<div class="bg-grid"></div><div class="bg-tint"></div>
-
-<header class="topbar">
-  <div class="logo" id="logoHome"><span class="dot"></span>PY//<b>МЕТ</b>АНИТ</div>
-  <div class="hprog"><span id="hptext">0/0 упражнений</span><div class="hbar"><i id="hpbar"></i></div></div>
-</header>
-
-<main class="wrap">
-  <section id="dashboard">
-    <div class="dash-grid">
-      <div class="term">
-        <div class="term-h"><i></i><i></i><i></i><span>Python 3.14 — metanit.com</span></div>
-        <div class="term-b" id="termb"></div>
-        <div class="term-cta" id="termCta"><button class="btn yellow" id="startBtn">▶ Начать обучение</button></div>
-      </div>
-      <aside class="howto rv">
-        <h3>ЧТО ТАКОЕ METANIT</h3>
-        <ul>
-          <li><em>📚</em><span><b>10 глав</b> от введения до работы с файлами и датами</span></li>
-          <li><em>🐍</em><span>Покрытие всех основ Python 3.14 (актуальная версия)</span></li>
-          <li><em>🏋️</em><span><b>40+ упражнений</b> по каждой теме учебника</span></li>
-          <li><em>🧠</em><span>Мнемоники и карточки для запоминания</span></li>
-        </ul>
-      </aside>
-    </div>
-    <div class="syl-head"><h2>Программа курса · 18 тем</h2><span id="sylsum"></span></div>
-    <div class="rows" id="rows"></div>
-  </section>
-  <section id="topicView" style="display:none"></section>
-</main>
-
-<footer>
-  <span>PY//МЕТ · по материалам <a href="https://metanit.com/python/tutorial/" target="_blank">metanit.com/python/tutorial</a></span>
-  <button id="resetBtn">⟲ сбросить прогресс</button>
-</footer>
-
-<div class="rail" id="rail" style="display:none"></div>
-<div class="toast" id="toast"></div>
-<div class="ovl" id="ovl">
-  <div class="modal">
-    <div class="big">🐍</div>
-    <h2>КУРС ПРОЙДЕН!</h2>
-    <p id="mtext">Все темы metanit закрыты. Отличная работа!</p>
-    <div class="mrow">
-      <button class="btn yellow" id="mAgain">⟲ Пройти ещё раз</button>
-      <button class="btn" id="mClose">Остаться здесь</button>
-    </div>
-  </div>
+<div class="container">
+<div class="progress">
+  <div style="font-size:16px;font-weight:600">📚 Прогресс обучения: <span id="progressText">0 из 0</span></div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill">0%</div></div>
+</div>
+<div id="topics"></div>
 </div>
 
 <script>
-var TOPICS=[
-{num:'01',title:'Введение в Python',tag:'Глава 1 · скриптовый язык, интерпретатор, байткод',minutes:12,
-theory:[
-{t:'p',x:'Python — <strong>скриптовый язык программирования</strong>, созданный Гвидо Ван Россумом и анонсированный в 1991 году. Программы на Python называют <strong>скриптами</strong> — текстовыми файлами, которые запускает интерпретатор.'},
-{t:'h',x:'Как выполняется программа'},
-{t:'list',items:[
-'Вы пишете скрипт в текстовом редакторе',
-'Запускаете интерпретатор: <code>python script.py</code>',
-'Интерпретатор <strong>транслирует код в байткод</strong>',
-'Виртуальная машина переводит байткод в инструкции ОС']},
-{t:'note',kind:'fact',title:'Актуальная версия',x:'На момент написания учебника metanit актуальной является Python 3.14 (октябрь 2025). Python 2.x устарел, его не используют.'},
-{t:'h',x:'Особенности языка'},
-{t:'list',items:[
-'<strong>Интерпретируемый</strong> — код запускается «на лету», без предварительной компиляции в .exe',
-'<strong>Кроссплатформенный</strong> — один и тот же скрипт работает на Windows, macOS, Linux',
-'<strong>Динамическая типизация</strong> — тип определяется автоматически',
-'<strong>Автоматическое управление памятью</strong> — сборщик мусора освобождает её сам',
-'<strong>Множество парадигм</strong> — ООП, функциональное, процедурное программирование']}
-],
-ex:[
-{t:'order',q:'Расставь этапы выполнения Python-программы:',items:['Программист пишет скрипт','Запускает python script.py','Интерпретатор транслирует код в байткод','Виртуальная машина выполняет инструкции'],why:'Интерпретатор объединяет трансляцию и выполнение — формально это разные шаги, но фактически работают вместе.'},
-{t:'quiz',q:'Какая версия Python считается устаревшей?',opts:['3.14','3.12','3.10','2.7'],a:3,why:'Python 2.x (последняя версия 2.7) устарел с 2020 года. Все современные проекты пишут на Python 3.x.'}
-],
-hacks:[{f:'Скрипт, не программа',b:'Python-код — это текст. Чтобы он заработал, нужен интерпретатор. Скомпилированный в .exe он не будет.'},{f:'«Пиши один раз — запускай везде»',b:'Кроссплатформенность: один и тот же скрипт работает на Windows, Mac и Linux без изменений.'},{f:'Байткод',b:'Перед выполнением код превращается в промежуточный байткод — поэтому говорят «интерпретируемо-компилируемый язык».'}],
-hackNote:'Python не компилируется в исполняемый файл — его запускает интерпретатор, который установлен на машине отдельно.',
-bonus:[{t:'h',x:'Экосистема библиотек'},{t:'p',x:'Для каждой задачи есть свои библиотеки:'},{t:'table',head:['Задача','Библиотеки'],rows:[['Веб','Django, Flask, FastAPI'],['Машинное обучение','PyTorch, TensorFlow, scikit-learn'],['Наука о данных','Pandas, NumPy, Matplotlib'],['GUI','Tkinter, PyQt, PySide'],['Мобильные приложения','Kivy, Toga'],['Тестирование','Selenium, pytest']]}]
-},
-{num:'02',title:'Первая программа и синтаксис',tag:'Глава 1-2 · print, отступы, комментарии, регистр',minutes:12,
-theory:[
-{t:'p',x:'Традиционная первая программа — <strong>Hello, World!</strong>. В Python она занимает одну строку благодаря функции <code>print()</code>.'},
-{t:'code',title:'hello.py',code:'# Моя первая программа\nprint("Hello, World!")\nprint("Привет, Python!")',out:'Hello, World!\nПривет, Python!'},
-{t:'h',x:'Основы синтаксиса'},
-{t:'list',items:[
-'<strong>Регистр имеет значение</strong>: <code>print</code> и <code>Print</code> — разные вещи',
-'<strong>Комментарии</strong> начинаются с <code>#</code> — всё после этого символа игнорируется',
-'<strong>Отступы задают блоки</strong>: 4 пробела означают начало блока (вместо фигурных скобок)',
-'<strong>Точка с запятой не нужна</strong> — инструкция заканчивается переводом строки']},
-{t:'code',title:'отступы — часть языка',code:'x = 5\nif x > 0:\n    print("положительное")     # этот блок на 4 пробела\n    print("точно положительное")\nprint("выполнится всегда")    # уже вне блока',out:'положительное\nточно положительное\nвыполнится всегда'},
-{t:'note',kind:'warn',title:'IndentationError',x:'Неверный отступ — одна из самых частых ошибок. Python строго следит за согласованностью: смешивать пробелы и табы нельзя.'}
-],
-ex:[
-{t:'quiz',q:'Что выведет этот код?',code:'print("Hello")\n# print("World")\nprint("!")',opts:['Hello World !','Hello !','Hello','Hello World'],a:1,why:'Строка с # — комментарий, она не выполняется. Выводятся только две активные print.'},
-{t:'quiz',q:'Почему этот код не запустится?',code:'x = 1\nif x > 0:\nprint("больше нуля")',opts:['Нет двоеточия','Нет отступа перед print','print вызвана неверно','x не определена'],a:1,why:'После if x > 0: тело блока должно быть сдвинуто минимум на 4 пробела. Без отступа — IndentationError.'}
-],
-hacks:[{f:'print — ваш друг',b:'Не знаете, что происходит? Добавьте print(переменная). В 90% случаев это сразу показывает ошибку.'},{f:'# — невидимый код',b:'Всё после # интерпретатор игнорирует. Идеально для пояснений и временного отключения строк.'},{f:'4 пробела = стандарт',b:'PEP 8 рекомендует 4 пробела на уровень. Редакторы делают это автоматически по Tab.'}],
-hackNote:'В Python отступы — не украшение, а синтаксис. Код без правильных отступов просто не запустится.',
-bonus:[{t:'h',x:'PEP 8 — стандарт оформления'},{t:'p',x:'Свод правил, как писать «правильный» Python-код. Его проверяют линтеры flake8, ruff, pylint.'},{t:'list',items:['4 пробела на уровень отступа','Не больше 79 символов в строке','snake_case для переменных и функций','PascalCase для классов','UPPER_SNAKE_CASE для констант']}]
-},
-{num:'03',title:'Переменные и типы данных',tag:'Глава 2 · динамическая типизация, int, float, str, bool',minutes:14,
-theory:[
-{t:'p',x:'Переменная в Python — это <strong>имя, привязанное к объекту</strong>. Тип есть у значения, а не у имени: одну переменную можно последовательно привязать к числу, строке и списку.'},
-{t:'code',title:'динамическая типизация в действии',code:'x = 10          # теперь x — int\nprint(type(x))  # <class \'int\'>\n\nx = "десять"    # а теперь x — str\nprint(type(x))  # <class \'str\'>\n\nx = [1, 2, 3]   # и снова — list\nprint(type(x))  # <class \'list\'>',out:"<class 'int'>\n<class 'str'>\n<class 'list'>"},
-{t:'table',head:['Тип','Пример','Что хранит'],rows:[['<code>int</code>','42, -7, 10**100','целые любой длины'],['<code>float</code>','3.14, 2.0','дробные, IEEE 754'],['<code>str</code>','"привет", \'мир\'','строки (текст)'],['<code>bool</code>','True, False','логические значения'],['<code>NoneType</code>','None','отсутствие значения']]},
-{t:'h',x:'Именование переменных'},
-{t:'list',items:[
-'<strong>snake_case</strong>: <code>user_name</code>, <code>total_price</code> (стандарт PEP 8)',
-'Имя может содержать буквы, цифры и <code>_</code>, но НЕ начинается с цифры',
-'Python <strong>регистрозависим</strong>: <code>userName</code> и <code>username</code> — разные переменные',
-'Нельзя использовать ключевые слова: <code>if</code>, <code>for</code>, <code>class</code> и т.д.']}
-],
-ex:[
-{t:'quiz',q:'Что выведет этот код?',code:'x = 5\nx = "пять"\nprint(type(x).__name__)',opts:['int','str','5','будет ошибка'],a:1,why:'Python позволяет перепривязать имя к значению другого типа. Последнее присваивание — строка, поэтому type(x) — str.'},
-{t:'match',q:'Определи тип значения:',left:['42','3.14','"привет"','True','None'],right:['int','float','str','bool','NoneType'],why:'В Python 8 типов данных: 7 примитивов (включая NoneType) + object для всего остального.'}
-],
-hacks:[{f:'Имя — это бирка',b:'Переменная не «коробка со значением», а бирка, приклеенная к объекту. x = 5 клеит бирку «x» на число 5.'},{f:'snake_case',b:'user_name, not userName. В Python принят стиль с подчёркиваниями, а не верблюжий регистр.'},{f:'type(x).__name__',b:'Хитрый способ получить имя типа строкой: type(42).__name__ даёт \'int\'.'}],
-hackNote:'Python динамически типизирован: проверку типов на этапе компиляции нет. Ошибки типа всплывают в момент выполнения.',
-bonus:[{t:'h',x:'Приведение типов'},{t:'code',title:'явное преобразование',code:"print(int('42'))       # str -> int\nprint(str(42))         # int -> str\nprint(float('3.14'))   # str -> float\nprint(bool(0))         # int -> bool: False\nprint(bool(''))        # пустая строка -> False",out:'42\n42\n3.14\nFalse\nFalse'},{t:'note',kind:'warn',title:'Не всегда работает',x:"int('abc') вызовет ValueError. Для безопасного преобразования оборачивайте в try/except."}]
-},
-{num:'04',title:'Консольный ввод и вывод',tag:'Глава 2 · input(), print(), f-строки, sep, end',minutes:13,
-theory:[
-{t:'p',x:'Для вывода в консоль используется <strong>print()</strong>, для ввода — <strong>input()</strong>. Главное правило: <code>input()</code> <strong>всегда возвращает строку</strong>, даже если ввести число.'},
-{t:'code',title:'диалог с пользователем',code:'name = input("Как тебя зовут? ")\nage = int(input("Сколько лет? "))   # str -> int\n\nprint("Привет,", name)\nprint(f"Тебе {age} лет")           # f-строка\nprint("а", "б", "в", sep="-")       # разделитель\nprint("конец", end="!")             # без перевода строки',out:'Как тебя зовут? Аня\nСколько лет? 20\nПривет, Аня\nТебе 20 лет\nа-б-в\nконец!'},
-{t:'table',head:['Функция','Назначение'],rows:[['<code>print(a, b, c)</code>','вывод с разделителем-пробелом'],['<code>print(..., sep="-")</code>','свой разделитель'],['<code>print(..., end="")</code>','своё окончание (без \\n)'],['<code>input(prompt)</code>','считать строку'],['<code>int(input())</code>','считать и превратить в число']]},
-{t:'h',x:'f-строки — современный способ форматирования'},
-{t:'p',x:'Буква <code>f</code> перед строкой позволяет вставлять выражения прямо в фигурных скобках. Это самый быстрый и читаемый способ: <code>f"Привет, {name}!"</code>.'}
-],
-ex:[
-{t:'quiz',q:'x = input() — пользователь ввёл 5. Какого типа x?',opts:['int','str','float','Зависит от ввода'],a:1,why:'input() ВСЕГДА возвращает строку. Для чисел нужно явное преобразование: int(input()).'},
-{t:'input',q:'Что выведет код?',code:'print("a", "b", "c", sep="|")',answers:['a|b|c'],ph:'точный вывод',why:'sep задаёт разделитель между аргументами print. По умолчанию — пробел, здесь — вертикальная черта.'}
-],
-hacks:[{f:'input врёт',b:'input() возвращает только str (или падает при Ctrl+D). Нужен int — оборачивайте в int(). float — в float().'},{f:'Магия f-строк',b:'f"Возраст: {age}" — самый читаемый способ вставить переменную в строку. Внутри скобок работает любой Python-код.'},{f:'sep и end',b:'sep — разделитель аргументов, end — окончание строки. end="" отменяет перевод строки.'}],
-hackNote:'Старый способ — print("Имя:", name) и конкатенация "Привет, " + name. Новый — f-строки: быстрее, короче и поддерживают форматирование.',
-bonus:[{t:'h',x:'Форматирование внутри f-строк'},{t:'table',head:['Спецификация','Пример','Результат'],rows:[['<code>{:d}</code>','f"{42:d}"','42'],['<code>{:05d}</code>','f"{42:05d}"','00042'],['<code>{:.2f}</code>','f"{3.14159:.2f}"','3.14'],['<code>{:>10}</code>','f"{\'x\':>10}"','выравнивание вправо'],['<code>{:,}</code>','f"{1000000:,}"','1,000,000']]}]
-},
-{num:'05',title:'Арифметические операции',tag:'Глава 2 · +, -, *, /, //, %, **, преобразование типов',minutes:13,
-theory:[
-{t:'p',x:'Python поддерживает все стандартные арифметические операции. Важная особенность: оператор <code>/</code> <strong>всегда возвращает float</strong>, даже если делится нацело. Для целочисленного деления используют <code>//</code>.'},
-{t:'table',head:['Оператор','Пример','Результат'],rows:[['<code>+</code>','3 + 2','5'],['<code>-</code>','3 - 2','1'],['<code>*</code>','3 * 2','6'],['<code>/</code>','7 / 2','3.5 (всегда float)'],['<code>//</code>','7 // 2','3 (целая часть)'],['<code>%</code>','7 % 2','1 (остаток)'],['<code>**</code>','2 ** 10','1024 (степень)']]},
-{t:'code',title:'особенности деления',code:'print(10 / 2)   # float!\nprint(10 // 2)  # int\nprint(-7 // 2)  # -4 (округление ВНИЗ)\nprint(-7 / 2)   # -3.5\nprint(17 % 5)   # 2 (остаток)',out:'5.0\n5\n-4\n-3.5\n2'},
-{t:'h',x:'Приоритет операций'},
-{t:'p',x:'Сначала <code>**</code> (степень), потом <code>*, /, //, %</code> (умножение, деление), затем <code>+, -</code>. Для изменения порядка — круглые скобки.'},
-{t:'note',kind:'warn',title:'Округление целочисленного деления',x:'<code>//</code> всегда округляет вниз: 7 // 2 = 3, но -7 // 2 = -4 (а не -3!). Это часто ловит новичков.'}
-],
-ex:[
-{t:'quiz',q:'Что выведет код 10 / 2?',opts:['5','5.0','2','Ошибка'],a:1,why:'Оператор / ВСЕГДА возвращает float. 10 / 2 = 5.0. Нужен int — используйте //.'},
-{t:'input',q:'Что выведет код?',code:'print(-7 // 2)',answers:['-4'],ph:'число',why:'// округляет вниз до ближайшего целого. -7 / 2 = -3.5, вниз (к -4) = -4.'},
-{t:'quiz',q:'Что получится: 2 + 3 * 4?',opts:['20','14','24','Ошибка'],a:1,why:'Умножение имеет приоритет над сложением: 3 * 4 = 12, затем 2 + 12 = 14. Для другого порядка — скобки.'}
-],
-hacks:[{f:'/ всегда float',b:'Обычное деление даёт float. Даже 10 / 2 = 5.0. Целочисленное деление — это //.'},{f:'// вниз, не к нулю',b:'-7 // 2 = -4, а не -3. Округление всегда вниз, к меньшему целому.'},{f:'Степень **',b:'Возведение в степень: 2 ** 10 = 1024. Работает и с дробными: 9 ** 0.5 = 3.0 (корень квадратный).'}],
-hackNote:'Правило приоритета: скобки → степень → умножение/деление → сложение/вычитание. Это универсально для всех языков.',
-bonus:[{t:'h',x:'Поразрядные операции'},{t:'p',x:'Для целых чисел Python поддерживает битовые операции:'},{t:'table',head:['Оператор','Смысл','Пример'],rows:[['<code>&</code>','И (AND)','5 & 3 = 1'],['<code>|</code>','ИЛИ (OR)','5 | 3 = 7'],['<code>^</code>','Исключающее ИЛИ','5 ^ 3 = 6'],['<code>~</code>','НЕ (NOT)','~5 = -6'],['<code><<</code>','сдвиг влево','5 << 1 = 10'],['<code>>></code>','сдв вправо','5 >> 1 = 2']]}]
-},
-{num:'06',title:'Условные выражения (if / elif / else)',tag:'Глава 2 · ветвление, тернарник, and/or/not',minutes:14,
-theory:[
-{t:'p',x:'Условие в Python записывается через <code>if / elif / else</code>. После условия ставится <strong>двоеточие</strong>, а тело блока имеет отступ 4 пробела.'},
-{t:'code',title:'ветвление',code:'age = 17\n\nif age >= 18:\n    print("взрослый")\nelif age >= 14:\n    print("подросток")\nelse:\n    print("ребёнок")',out:'подросток'},
-{t:'h',x:'Логические операторы'},
-{t:'table',head:['Оператор','Смысл','Пример'],rows:[['<code>and</code>','логическое И','x > 0 and x < 10'],['<code>or</code>','логическое ИЛИ','x == 0 or x == 1'],['<code>not</code>','логическое НЕ','not is_ready'],['<code>== !=</code>','равно / не равно','a == b'],['<code>&gt; &lt; &gt;= &lt;=</code>','сравнение','x >= 0']]},
-{t:'h',x:'Тернарное выражение'},
-{t:'code',title:'короткая форма if в одну строку',code:"age = 17\nstatus = 'взрослый' if age >= 18 else 'несовершеннолетний'\nprint(status)",out:'несовершеннолетний'},
-{t:'note',kind:'warn',title:'Не путать = и ==',x:'<code>=</code> — это присваивание. <code>==</code> — это сравнение. Самая частая ошибка новичка: написать if x = 5 вместо if x == 5.'}
-],
-ex:[
-{t:'quiz',q:'Что выведет этот код?',code:'x = 5\nif x > 10:\n    print("A")\nelif x > 3:\n    print("B")\nelif x > 0:\n    print("C")\nelse:\n    print("D")',opts:['A','B','C','B и C'],a:1,why:'elif срабатывает по порядку, и только ПЕРВЫЙ подходящий. x=5 > 3 — выводится B, остальные elif пропускаются.'},
-{t:'input',q:'Что вернёт выражение?',code:"'OK' if 2 > 1 else 'NO'",answers:['OK'],ph:'строка',why:'Тернарник читается «значение если условие иначе значение». 2 > 1 — истина, значит возвращаем первую часть.'}
-],
-hacks:[{f:'Сверху вниз, первый совпавший',b:'elif проверяются по порядку. Как только одно условие истинно — остальные пропускаются. Ставьте более строгие условия выше.'},{f:'Тернарник наоборот',b:'В Python: значение if условие else значение. Сначала ЧТО вернуть, потом ЕСЛИ.'},{f:'and и or — ленивые',b:'and не вычисляет второй аргумент, если первый ложен. or — если первый истинен. Это помогает избежать ошибок.'}],
-hackNote:'В Python НЕТ оператора switch/case (до 3.10). Для множества веток используйте if/elif или новый match (тема 17).',
-bonus:[{t:'h',x:'Falsy-значения в Python'},{t:'p',x:'В условии if эти значения считаются ложными:'},{t:'list',items:['<code>False</code>','<code>0</code>, <code>0.0</code>','<code>""</code> (пустая строка)','<code>[]</code>, <code>()</code>, <code>{}</code>, <code>set()</code> (пустые коллекции)','<code>None</code>']},{t:'p',x:'Всё остальное — истина. Поэтому вместо if len(lst) > 0: пишут просто if lst:.'}]
-},
-{num:'07',title:'Циклы (for и while)',tag:'Глава 2 · обход коллекций, range, break, continue',minutes:14,
-theory:[
-{t:'p',x:'В Python два вида циклов: <strong>for</strong> — для обхода коллекций, <strong>while</strong> — для повторения, пока условие истинно. В отличие от C-подобных языков, <code>for</code> в Python работает с <strong>итераторами</strong>, а не со счётчиком.'},
-{t:'code',title:'for: обход коллекции',code:'for ch in "abc":\n    print("буква:", ch)\n\nfor i in range(5):          # 0, 1, 2, 3, 4\n    print(i)\n\nfor i in range(2, 8, 2):    # 2, 4, 6 (шаг 2)\n    print(i)',out:'буква: a\nбуква: b\nбуква: c\n0\n1\n2\n3\n4\n2\n4\n6'},
-{t:'code',title:'while: повторение по условию',code:'n = 3\nwhile n > 0:\n    print(n)\n    n -= 1\nprint("старт!")',out:'3\n2\n1\nстарт!'},
-{t:'h',x:'range(старт, стоп, шаг)'},
-{t:'p',x:'Функция <code>range</code> генерирует последовательность чисел. <strong>Стоп НЕ включается</strong>. range(5) даёт 0, 1, 2, 3, 4 — пять чисел.'},
-{t:'h',x:'break и continue'},
-{t:'list',items:[
-'<code>break</code> — немедленный выход из цикла',
-'<code>continue</code> — пропустить оставшуюся часть текущей итерации',
-'<code>else</code> у цикла — выполняется, если цикл завершился БЕЗ break']},
-{t:'code',title:'break и else',code:'for i in range(5):\n    if i == 3:\n        break\n    print(i)\nelse:\n    print("цикл завершён штатно")',out:'0\n1\n2'}
-],
-ex:[
-{t:'quiz',q:'Что выведет код?',code:'total = 0\nfor i in range(1, 5):\n    total += i\nprint(total)',opts:['10','15','6','Бесконечный цикл'],a:0,why:'range(1, 5) даёт 1, 2, 3, 4 (стоп 5 НЕ включается). Сумма: 1+2+3+4 = 10.'},
-{t:'input',q:'Сколько раз выполнится тело цикла?',code:'for i in range(3):\n    print("привет")',answers:['3','три'],ph:'число',why:'range(3) = 0, 1, 2 — три значения, три итерации.'},
-{t:'quiz',q:'Сработает ли else у цикла?',code:'for i in range(3):\n    if i == 2:\n        break\n    print(i)\nelse:\n    print("готово")',opts:['Да','Нет'],a:1,why:'else у цикла срабатывает только если он завершился естественно, БЕЗ break. Здесь break сработал при i=2, поэтому else не выполнится.'}
-],
-hacks:[{f:'range «до, не включая»',b:'range(1, 5) = 1, 2, 3, 4. Правая граница ВСЕГДА исключена. range(n) — это n итераций с индексами 0..n-1.'},{f:'for = «для каждого»',b:'for item in list читается как «для каждого элемента из списка». Никаких i=0; i<n не нужно.'},{f:'else у цикла — редко но полезно',b:'Срабатывает, если цикл закончился без break. Идеально для поиска: «нашёл — break, не нашёл — else».'}],
-hackNote:'В Python нет классического цикла for с тремя частями (for i = 0; i < 10; i++). Вместо него — for i in range(10).',
-bonus:[{t:'h',x:'Вложенные циклы'},{t:'code',title:'таблица умножения',code:'for i in range(1, 4):\n    for j in range(1, 4):\n        print(f"{i}×{j}={i*j}", end="  ")\n    print()    # перевод строки',out:'1×1=1  1×2=2  1×3=3\n2×1=2  2×2=4  2×3=6\n3×1=3  3×2=6  3×3=9'}]
-},
-{num:'08',title:'Функции',tag:'Глава 2 · def, return, параметры, *args, **kwargs',minutes:15,
-theory:[
-{t:'p',x:'Функции в Python объявляются ключевым словом <strong>def</strong>. Они могут принимать параметры и возвращать значение через <strong>return</strong>. Если return отсутствует — функция вернёт <code>None</code>.'},
-{t:'code',title:'объявление и вызов',code:'def greet(name, greeting="Привет"):\n    """Строка документации (docstring)."""\n    return f"{greeting}, {name}!"\n\nprint(greet("Аня"))\nprint(greet("Боря", "Здорово"))\nprint(greet(greeting="Хай", name="Вера"))  # именованные аргументы',out:'Привет, Аня!\nЗдорово, Боря!\nХай, Вера!'},
-{t:'h',x:'Виды параметров'},
-{t:'table',head:['Тип','Синтаксис','Смысл'],rows:[['Позиционные','def f(a, b)','передаются по порядку'],['По умолчанию','def f(a, b=2)','b можно не передавать'],['Именованные','f(b=3, a=1)','порядок не важен'],['<code>*args</code>','def f(*args)','кортеж всех позиционных'],['<code>**kwargs</code>','def f(**kwargs)','словарь всех именованных']]},
-{t:'code',title:'*args и **kwargs',code:'def demo(*args, **kwargs):\n    print("позиционные:", args)\n    print("именованные:", kwargs)\n\ndemo(1, 2, 3, name="Аня", age=25)',out:"позиционные: (1, 2, 3)\nименованные: {'name': 'Аня', 'age': 25}"},
-{t:'note',kind:'warn',title:'Ловушка изменяемых дефолтов',x:'def f(items=[]) — список создаётся ОДИН РАЗ и накапливается между вызовами. Правильно: <code>items=None</code>, внутри <code>if items is None: items = []</code>.'}
-],
-ex:[
-{t:'quiz',q:'Что вернёт функция без return?',code:'def f():\n    x = 5\n\nresult = f()\nprint(result)',opts:['0','5','None','Будет ошибка'],a:2,why:'Без return функция возвращает None. Это обычное значение, не ошибка.'},
-{t:'input',q:'Что выведет код?',code:'def add(a, b=2):\n    return a + b\n\nprint(add(3))',answers:['5'],ph:'число',why:'b по умолчанию = 2, поэтому add(3) это add(3, 2) = 5.'}
-],
-hacks:[{f:'def = define',b:'def имя(): — «определи функцию». При определении код НЕ выполняется — только при вызове имя().'},{f:'return останавливает',b:'Первый сработавший return завершает функцию. Всё, что после него в той же ветке — мёртвый код.'},{f:'*args, **kwargs',b:'args — кортеж всех позиционных аргументов. kwargs — словарь всех именованных. Функция принимает любое число аргументов.'}],
-hackNote:'Ловушка собеседований: изменяемый аргумент по умолчанию (x=[]) создаётся один раз и накапливается. Правильно: x=None + if x is None: x=[].',
-bonus:[{t:'h',x:'Лямбда-выражения'},{t:'p',x:'Короткие функции на одну строку без def:'},{t:'code',title:'лямбды',code:'square = lambda x: x ** 2\nprint(square(5))  # 25\n\n# часто используются как аргументы\nnums = [1, 2, 3, 4]\nresult = list(map(lambda x: x * 2, nums))\nprint(result)  # [2, 4, 6, 8]\n\nsorted_users = sorted(users, key=lambda u: u["age"])',out:'25\n[2, 4, 6, 8]'}]
-},
-{num:'09',title:'Область видимости, замыкания, декораторы',tag:'Глава 2 · local/global, функция в функции, @декоратор',minutes:16,
-theory:[
-{t:'p',x:'У переменных в Python есть <strong>область видимости</strong>: локальная (внутри функции) и глобальная (на уровне модуля). Функция видит глобальные переменные, но не может их менять без ключевого слова <code>global</code>.'},
-{t:'code',title:'локальная и глобальная области',code:'x = 10           # глобальная\n\ndef f():\n    y = 5        # локальная, живёт только внутри f\n    print(x, y)  # x видим (глобальная)\n\nf()\n# print(y) — ошибка: y не существует вне функции',out:'10 5'},
-{t:'h',x:'Замыкания'},
-{t:'p',x:'Функция в Python — <strong>объект первого класса</strong>: её можно возвращать из функции и передавать как аргумент. <strong>Замыкание</strong> — это функция, которая «помнит» переменные из области, где была создана.'},
-{t:'code',title:'замыкание',code:'def make_adder(n):\n    def adder(x):\n        return x + n      # n «запомнилось» из внешней функции\n    return adder\n\nadd5 = make_adder(5)\nprint(add5(3))   # 8 (3 + 5)\nprint(add5(10))  # 15 (10 + 5)',out:'8\n15'},
-{t:'h',x:'Декораторы'},
-{t:'p',x:'<strong>Декоратор</strong> — это функция, которая принимает другую функцию и возвращает её «улучшенную» версию. Применяется через символ <code>@</code>.'},
-{t:'code',title:'декоратор — обёртка функции',code:'def shout(func):\n    def wrapper():\n        return func().upper() + "!"\n    return wrapper\n\n@shout\ndef hello():\n    return "привет"\n\nprint(hello())',out:'ПРИВЕТ!'}
-],
-ex:[
-{t:'quiz',q:'Что выведет код?',code:'x = 10\ndef f():\n    x = 20\n    print(x)\nf()\nprint(x)',opts:['20, 20','10, 10','20, 10','Ошибка'],a:2,why:'x = 20 внутри функции создаёт ЛОКАЛЬНУЮ переменную x, не затрагивая глобальную. После функции глобальный x по-прежнему 10.'},
-{t:'quiz',q:'Что такое декоратор?',opts:['Специальный тип данных','Функция, оборачивающая другую функцию','Оператор ветвления','Способ создания классов'],a:1,why:'Декоратор принимает функцию и возвращает её обёрнутую версию. @decorator над def — это сокращение для func = decorator(func).'}
-],
-hacks:[{f:'Локальная vs глобальная',b:'Переменная внутри функции — локальная (умирает после выхода). Вне функции — глобальная. Чтобы изменить глобальную — global x.'},{f:'Замыкание — память',b:'Внутренняя функция «помнит» переменные внешней, даже когда внешняя уже завершилась. Как фотография момента.'},{f:'@декоратор',b:'@decorator над функцией — это func = decorator(func). Декораторы используются повсеместно: логирование, аутентификация, кеширование.'}],
-hackNote:'Декораторы — это основа фреймворков Flask, FastAPI, Django. @app.route("/") — именно декоратор. Без понимания декораторов работать с ними нельзя.',
-bonus:[{t:'h',x:'global и nonlocal'},{t:'code',title:'изменение переменных внешней области',code:'x = 10\ndef f():\n    global x        # теперь меняем глобальную\n    x = 20\n\nf()\nprint(x)  # 20\n\ndef outer():\n    y = 10\n    def inner():\n        nonlocal y  # меняем переменную из внешней функции\n        y = 20\n    inner()\n    print(y)  # 20\n\nouter()',out:'20\n20'}]
-},
-{num:'10',title:'Классы и объекты',tag:'Глава 3 · class, __init__, self, методы',minutes:15,
-theory:[
-{t:'p',x:'<strong>Класс</strong> — это чертёж, шаблон. <strong>Объект</strong> (экземпляр) — конкретное воплощение класса. Класс определяет, какие атрибуты (данные) и методы (функции) будут у его объектов.'},
-{t:'code',title:'первый класс',code:'class Person:\n    def __init__(self, name, age):     # конструктор\n        self.name = name               # атрибут\n        self.age = age\n\n    def greet(self):                   # метод\n        return f"Привет, я {self.name}!"\n\ntom = Person("Tom", 22)     # создание объекта\nprint(tom.greet())\nprint(tom.name)              # доступ к атрибуту\ntom.age = 23                 # изменение атрибута',out:'Привет, я Tom!\nTom'},
-{t:'h',x:'Что такое self'},
-{t:'p',x:'<code>self</code> — это ссылка на текущий объект. При вызове <code>tom.greet()</code> интерпретатор превращает это в <code>greet(tom)</code> — передаёт объект первым аргументом. Поэтому в определении метода self пишется обязательно.'},
-{t:'h',x:'Конструктор и деструктор'},
-{t:'list',items:[
-'<code>__init__(self, ...)</code> — вызывается при создании объекта',
-'<code>__del__(self)</code> — вызывается при удалении объекта (редко используется)',
-'<code>self.атрибут</code> — обращение к данным объекта внутри методов']}
-],
-ex:[
-{t:'quiz',q:'Что такое self в методе класса?',opts:['Ссылка на текущий объект','Имя класса','Глобальная переменная','Имя модуля'],a:0,why:'Python передаёт объект первым аргументом: tom.greet() превращается в greet(tom). Через self метод работает с данными именно этого объекта.'},
-{t:'quiz',q:'Что выведет код?',code:'class Cat:\n    def __init__(self, name):\n        self.name = name\n\nc1 = Cat("Мурка")\nc2 = c1\nc2.name = "Барсик"\nprint(c1.name)',opts:['Мурка','Барсик','Ошибка','None'],a:1,why:'c2 = c1 — это две ссылки на один объект. Изменили через c2 — c1 видит то же самое.'}
-],
-hacks:[{f:'Формочка и печенье',b:'Класс — формочка (одна). Объекты — печенье (много, каждое со своим именем/возрастом). Person() — «испечь новый объект».'},{f:'self всегда первый',b:'При вызове tom.method() Python превращает это в method(tom). Поэтому в определении метода self пишется первым параметром.'},{f:'__init__ — конструктор',b:'Метод __init__ запускается автоматически при Person(...). В нём обычно задают начальные атрибуты через self.'}],
-hackNote:'В Python ВСЁ — объекты: числа, строки, функции и даже классы. Это единая модель языка, в отличие от Java/C++.',
-bonus:[{t:'h',x:'dir() и type()'},{t:'code',title:'исследование объекта',code:'class Cat:\n    def __init__(self, name):\n        self.name = name\n    def meow(self):\n        return "мяу"\n\nc = Cat("Том")\nprint(dir(c))    # все методы и атрибуты\nprint(type(c))   # тип объекта\nprint(hasattr(c, "name"))  # есть ли атрибут?',out:"['__class__', ..., 'meow', 'name']\n<class '__main__.Cat'>\nTrue"}]
-},
-{num:'11',title:'Наследование и перегрузка операторов',tag:'Глава 3 · class Child(Parent), __str__, __add__',minutes:15,
-theory:[
-{t:'p',x:'<strong>Наследование</strong> позволяет создать новый класс на основе существующего: класс-наследник получает все атрибуты и методы родителя, и может их переопределять или дополнять.'},
-{t:'code',title:'наследование и переопределение',code:'class Animal:\n    def __init__(self, name):\n        self.name = name\n    def voice(self):\n        return "..."\n\nclass Dog(Animal):           # Dog наследует Animal\n    def voice(self):         # переопределяем метод\n        return f"{self.name}: гав!"\n\nclass Cat(Animal):\n    def voice(self):\n        return f"{self.name}: мяу!"\n\nfor a in [Dog("Рекс"), Cat("Мурка")]:\n    print(a.voice())',out:'Рекс: гав!\nМурка: мяу!'},
-{t:'h',x:'super() — вызов родительского метода'},
-{t:'code',title:'расширение конструктора',code:'class Animal:\n    def __init__(self, name):\n        self.name = name\n\nclass Dog(Animal):\n    def __init__(self, name, breed):\n        super().__init__(name)   # конструктор родителя\n        self.breed = breed\n\nd = Dog("Рекс", "овчарка")\nprint(d.name, d.breed)',out:'Рекс овчарка'},
-{t:'h',x:'Перегрузка операторов (dunder-методы)'},
-{t:'p',x:'Методы вида <code>__название__</code> называют <strong>магическими</strong>. Они позволяют объектам работать со стандартными операциями: <code>+</code>, <code>print()</code>, <code>==</code> и другими.'},
-{t:'code',title:'__str__ и __add__',code:'class Vector:\n    def __init__(self, x, y):\n        self.x, self.y = x, y\n\n    def __str__(self):\n        return f"({self.x}, {self.y})"\n\n    def __add__(self, other):\n        return Vector(self.x + other.x, self.y + other.y)\n\nv1 = Vector(1, 2)\nv2 = Vector(3, 4)\nv3 = v1 + v2        # вызовет __add__\nprint(v3)            # вызовет __str__',out:'(4, 6)'}
-],
-ex:[
-{t:'quiz',q:'Как класс Dog наследуется от Animal?',opts:['class Dog -> Animal','class Dog(Animal)','class Dog: Animal','class Dog extends Animal'],a:1,why:'В Python наследование записывается в круглых скобках после имени класса: class Child(Parent).'},
-{t:'quiz',q:'Какой метод делает print(obj) красивым?',opts:['toString()','__str__()','__repr__()','__print__()'],a:1,why:'__str__() возвращает читаемое строковое представление объекта — именно его использует print(). __repr__() — для отладки.'}
-],
-hacks:[{f:'Скобки = наследование',b:'class Child(Parent) — Child наследует всё от Parent. Можно указать несколько родителей через запятую (множественное наследование).'},{f:'super() — к родителю',b:'super().__init__(...) вызывает конструктор родителя. Обязательно, если у наследника свой конструктор.'},{f:'__dunder__ = магия',b:'__add__ для +, __str__ для print, __len__ для len. Позволяют объектам работать как встроенные типы.'}],
-hackNote:'Множественное наследование в Python работает, но требует осторожности (MRO — Method Resolution Order). В сложных случаях лучше композиция: хранить объект одного класса как атрибут другого.',
-bonus:[{t:'h',x:'Популярные dunder-методы'},{t:'table',head:['Метод','Операция'],rows:[['<code>__init__</code>','конструктор'],['<code>__str__</code>','print(obj), str(obj)'],['<code>__repr__</code>','официальное представление'],['<code>__len__</code>','len(obj)'],['<code>__add__</code>','obj1 + obj2'],['<code>__eq__</code>','obj1 == obj2'],['<code>__lt__</code>','obj1 < obj2'],['<code>__getitem__</code>','obj[key]'],['<code>__iter__</code>','for x in obj']}]
-},
-{num:'12',title:'Обработка исключений',tag:'Глава 4 · try/except/finally, raise, свои классы ошибок',minutes:14,
-theory:[
-{t:'p',x:'Ошибки выполнения в Python называются <strong>исключениями</strong>. Конструкция <strong>try / except</strong> ловит их и не даёт программе упасть.'},
-{t:'code',title:'полная схема try/except/else/finally',code:'try:\n    x = int("abc")                # рискованная операция\nexcept ValueError as e:\n    print("Ошибка:", e)\nexcept Exception as e:\n    print("Другая ошибка:", e)\nelse:\n    print("Ошибок не было")       # если try прошёл\nfinally:\n    print("finally — всегда")     # в любом случае',out:'Ошибка: invalid literal for int() with base 10: \'abc\'\nfinally — всегда'},
-{t:'table',head:['Блок','Когда выполняется'],rows:[['<code>try</code>','рискованный код — всегда первым'],['<code>except Exception</code>','если возникло указанное исключение'],['<code>else</code>','если в try ничего не упало'],['<code>finally</code>','всегда: закрыть файл/соединение']]},
-{t:'h',x:'Генерация исключений и свои классы'},
-{t:'code',title:'raise и свой класс ошибок',code:'class AgeError(Exception):\n    pass\n\ndef set_age(age):\n    if age < 0:\n        raise AgeError(f"Возраст не может быть {age}")\n    return age\n\ntry:\n    set_age(-5)\nexcept AgeError as e:\n    print(e)',out:'Возраст не может быть -5'},
-{t:'note',kind:'warn',title:'Не ловите всё подряд',x:'Голый except: без указания типа поймает даже Ctrl+C (KeyboardInterrupt) и спрячет реальные баги. Всегда указывайте конкретное исключение.'}
-],
-ex:[
-{t:'quiz',q:'Какой блок try выполняется ВСЕГДА?',opts:['try','except','else','finally'],a:3,why:'finally выполняется при любом исходе: была ошибка или нет. Поэтому там закрывают файлы и соединения.'},
-{t:'quiz',q:'Как выбросить своё исключение?',opts:['throw Error()','raise ValueError("сообщение")','except Error','error("сообщение")'],a:1,why:'В Python исключения выбрасываются ключевым словом raise. Сообщение передаётся в конструктор класса исключения.'}
-],
-hacks:[{f:'Лесенка try',b:'try (попробуй) → except (поймай) → else (если всё ок) → finally (в любом случае). Четыре ступени обработки ошибок.'},{f:'Лови конкретно',b:'except ValueError ловит только эту ошибку. Голый except: прячет баги. Профессионал ловит только то, что ожидает.'},{f:'raise — сам вызови пожарных',b:'Если данные бессмысленны, не молчите: raise ValueError("плохой возраст"). Понятная ошибка лучше тихого бага.'}],
-hackNote:'Популярные исключения: ValueError (не то значение), TypeError (не тот тип), KeyError (нет ключа), IndexError (нет индекса), ZeroDivisionError (деление на 0), FileNotFoundError.',
-bonus:[{t:'h',x:'Популярные исключения'},{t:'table',head:['Исключение','Когда возникает'],rows:[['<code>ValueError</code>','int("abc"), float("xy")'],['<code>TypeError</code>','"2" + 2'],['<code>KeyError</code>','d["нет_такого"]'],['<code>IndexError</code>','lst[100]'],['<code>ZeroDivisionError</code>','1 / 0'],['<code>FileNotFoundError</code>','open("нет.txt")'],['<code>AttributeError</code>','obj.нет_такого'],['<code>ImportError</code>','import несуществующий']}]
-},
-{num:'13',title:'Списки и кортежи',tag:'Глава 5 · list, tuple, range, методы, срезы',minutes:15,
-theory:[
-{t:'p',x:'<strong>Список (list)</strong> — изменяемая упорядоченная коллекция. <strong>Кортеж (tuple)</strong> — то же самое, но неизменяемый. Списки создаются квадратными скобками, кортежи — круглыми.'},
-{t:'code',title:'списки: создание и операции',code:'fruits = ["яблоко", "груша", "слива"]\nprint(fruits[0])      # яблоко\nprint(fruits[-1])     # слива (последний)\nprint(fruits[1:3])    # срез: ["груша", "слива"]\n\nfruits.append("апельсин")   # добавить в конец\nfruits.insert(1, "банан")   # вставить на позицию 1\nfruits.remove("груша")      # удалить по значению\nlast = fruits.pop()         # снять последний\nprint(fruits)',out:"['яблоко', 'банан', 'слива']\n['яблоко', 'банан', 'слива']"},
-{t:'code',title:'кортежи — неизменяемые',code:'coords = (5.2, 3.1)\nprint(coords[0])      # 5.2\n# coords[0] = 7       # TypeError!\n\n# кортеж из одного элемента: запятая обязательна\nsingle = (42,)        # это кортеж\nnot_tuple = (42)      # это просто int в скобках',out:'5.2'},
-{t:'h',x:'Основные методы list'},
-{t:'table',head:['Метод','Действие'],rows:[['<code>.append(x)</code>','добавить x в конец'],['<code>.insert(i, x)</code>','вставить x на позицию i'],['<code>.pop(i)</code>','удалить и вернуть элемент'],['<code>.remove(x)</code>','удалить первое вхождение x'],['<code>.sort()</code>','отсортировать (изменяет сам список)'],['<code>.reverse()</code>','развернуть'],['<code>.index(x)</code>','позиция первого x'],['<code>.count(x)</code>','сколько раз встречается x']]},
-{t:'note',kind:'warn',title:'b = a — не копия',x:'Для списков присваивание создаёт вторую ссылку. Нужна копия — пишите <code>b = a[:]</code>, <code>list(a)</code> или <code>a.copy()</code>.'}
-],
-ex:[
-{t:'quiz',q:'Что вернёт fruits[1:3] для списка ["a", "b", "c", "d"]?',opts:['["b", "c", "d"]','["b", "c"]','["a", "b", "c"]','["c", "d"]'],a:1,why:'Срез [1:3] берёт элементы с индексами 1 и 2 (правая граница НЕ включается). Это "b" и "c".'},
-{t:'input',q:'Что выведет код?',code:'t = (1, 2, 3)\nprint(len(t))',answers:['3','три'],ph:'число',why:'Кортеж из трёх элементов. len() возвращает длину — количество элементов в коллекции.'}
-],
-hacks:[{f:'[] = список, () = кортеж',b:'Квадратные скобки — изменяемый список. Круглые — неизменяемый кортеж. Пустой кортеж: (). Кортеж из одного элемента требует запятой: (1,).'},{f:'Отрицательные индексы',b:'lst[-1] — последний элемент, lst[-2] — предпоследний. Очень удобно для работы с концом.'},{f:'b = a — это опасно',b:'Для списков и словарей b = a даёт две ссылки на один объект. Измените через b — изменится и a. Копируйте через b = a[:] или list(a).'}],
-hackNote:'Кортежи работают быстрее списков и занимают меньше памяти. Если данные не должны меняться (координаты, RGB-цвет, дни недели) — используйте tuple.',
-bonus:[{t:'h',x:'Диапазон range'},{t:'p',x:'<code>range</code> — это не список, а отдельный тип. Он «генерирует» числа по требованию и не занимает память:'},{t:'code',title:'range в действии',code:'r = range(5)\nprint(list(r))     # [0, 1, 2, 3, 4]\nprint(list(range(2, 8, 2)))  # [2, 4, 6]\n\n# range можно обходить без превращения в list\nfor i in range(1000000):\n    pass   # миллион итераций, памяти почти не ест',out:'[0, 1, 2, 3, 4]\n[2, 4, 6]'}]
-},
-{num:'14',title:'Словари и множества',tag:'Глава 5 · dict, set, методы, хеширование',minutes:14,
-theory:[
-{t:'p',x:'<strong>Словарь (dict)</strong> хранит пары «ключ–значение». <strong>Множество (set)</strong> — коллекция уникальных элементов без порядка. Оба создаются фигурными скобками <code>{}</code>.'},
-{t:'code',title:'словарь',code:'user = {\n    "name": "Аня",\n    "age": 25,\n    "city": "Москва"\n}\n\nprint(user["name"])        # Аня\nuser["age"] = 26           # изменение\nuser["job"] = "dev"        # добавление\nprint(user.get("phone", "нет"))  # безопасно: не падает\n\nfor k, v in user.items():\n    print(k, "=", v)',out:'Аня\nнет\nname = Аня\nage = 26\ncity = Москва\njob = dev'},
-{t:'code',title:'множество',code:'tags = {"python", "code", "python"}  # дубликат пропадёт\nprint(tags)                          # {\'python\', \'code\'}\n\ntags.add("web")\ntags.discard("code")\nprint("python" in tags)  # True — быстрый поиск\n\n# операции над множествами\na = {1, 2, 3}\nb = {2, 3, 4}\nprint(a | b)   # объединение: {1, 2, 3, 4}\nprint(a & b)   # пересечение: {2, 3}\nprint(a - b)   # разность: {1}',out:"{'python', 'code'}\nTrue\n{1, 2, 3, 4}\n{2, 3}\n{1}"},
-{t:'note',kind:'warn',title:'Ключи dict должны быть хешируемыми',x:'Ключом словаря могут быть числа, строки, кортежи. Список ключом быть НЕ может — TypeError. А значением — что угодно.'}
-],
-ex:[
-{t:'quiz',q:'Что вернёт d.get("нет", "дефолт"), если ключа "нет" нет в словаре?',opts:['None','KeyError','"дефолт"','пустую строку'],a:2,why:'get(key, default) возвращает default, если ключа нет. Обычный d["нет"] упал бы с KeyError.'},
-{t:'quiz',q:'Что будет в результате {1, 2, 2, 3, 3, 3}?',opts:['{1, 2, 2, 3, 3, 3}','{1, 2, 3}','ошибка','список'],a:1,why:'Множество автоматически убирает дубликаты. Остались только уникальные значения: 1, 2, 3.'}
-],
-hacks:[{f:'{} — словарь или множество?',b:'Пустые {} создают СЛОВАРЬ. Пустое множество — только set(). Это частая ловушка.'},{f:'.get() — безопасный доступ',b:'d.get(key, default) не падает с ошибкой, если ключа нет. Всегда используйте его вместо d[key] для необязательных ключей.'},{f:'Set — «фейс-контроль»',b:'В set не пустят дважды с одним значением. Идеально для «убрать дубликаты»: list(set(items)).'}],
-hackNote:'С Python 3.7 словари гарантированно сохраняют порядок вставки. Множества порядок НЕ гарантируют — не стройте на этом логику.',
-bonus:[{t:'h',x:'Все методы dict'},{t:'table',head:['Метод','Смысл'],rows:[['<code>d[key]</code>','получить значение (падает, если нет)'],['<code>d.get(k, def)</code>','безопасное получение'],['<code>d.keys()</code>','все ключи'],['<code>d.values()</code>','все значения'],['<code>d.items()</code>','пары (ключ, значение)'],['<code>d.update(other)</code>','добавить/обновить из другого'],['<code>d.pop(k)</code>','удалить и вернуть'],['<code>key in d</code>','проверить наличие ключа']}]
-},
-{num:'15',title:'List comprehension и распаковка',tag:'Глава 5 · [x for x in ...], *args, zip()',minutes:14,
-theory:[
-{t:'p',x:'<strong>List comprehension</strong> — компактный способ создания списков одним выражением. Читается как «список из x для каждого x в коллекции, если условие».'},
-{t:'code',title:'list comprehension',code:'# обычный способ\nsquares = []\nfor x in range(5):\n    squares.append(x ** 2)\n\n# то же самое одной строкой\nsquares = [x ** 2 for x in range(5)]\nprint(squares)    # [0, 1, 4, 9, 16]\n\n# с условием (фильтр)\nevens = [x for x in range(10) if x % 2 == 0]\nprint(evens)      # [0, 2, 4, 6, 8]\n\n# dict comprehension\nsquares_dict = {x: x**2 for x in range(5)}\nprint(squares_dict)',out:'[0, 1, 4, 9, 16]\n[0, 2, 4, 6, 8]\n{0: 0, 1: 1, 2: 4, 3: 9, 4: 16}'},
-{t:'h',x:'Распаковка'},
-{t:'code',title:'распаковка коллекций',code:'coords = (5, 3)\nx, y = coords              # x=5, y=3\n\nfirst, *rest = [1, 2, 3, 4]  # first=1, rest=[2,3,4]\nprint(first, rest)\n\n# *args в функциях\ndef sum_all(*args):\n    return sum(args)\nprint(sum_all(1, 2, 3, 4))    # 10',out:'1 [2, 3, 4]\n10'},
-{t:'h',x:'Функция zip()'},
-{t:'p',x:'<code>zip()</code> объединяет несколько коллекций в пары (или кортежи). Удобно для параллельного обхода.'},
-{t:'code',title:'zip в действии',code:'names = ["Аня", "Боря"]\nages = [25, 30]\n\nfor name, age in zip(names, ages):\n    print(f"{name} — {age}")\n\n# создание словаря из двух списков\nd = dict(zip(names, ages))\nprint(d)',out:'Аня — 25\nБоря — 30\n{\'Аня\': 25, \'Боря\': 30}'}
-],
-ex:[
-{t:'quiz',q:'Что вернёт [x for x in range(5) if x > 2]?',opts:['[0, 1, 2]','[3, 4]','[2, 3, 4]','[]'],a:1,why:'range(5) даёт 0,1,2,3,4. Фильтр if x > 2 пропускает только 3 и 4.'},
-{t:'quiz',q:'Что делает zip()?',opts:['Сжимает файл','Объединяет коллекции в пары','Архивирует данные','Сортирует список'],a:1,why:'zip(a, b) выдаёт пары (a[0], b[0]), (a[1], b[1]) и т.д. Удобно для параллельного обхода.'}
-],
-hacks:[{f:'[x for x in ... if ...]',b:'List comprehension читается слева направо: «что», «откуда», «при каком условии». В одну строку — то же, что цикл с append.'},{f:'* — звёздочка-сборщик',b:'*rest собирает «всё остальное» в список. first, *rest = [1,2,3,4] даёт first=1, rest=[2,3,4]. * в функции делает то же.'},{f:'dict(zip(keys, values))',b:'Самый быстрый способ создать словарь из двух списков: ключи и значения. Работает и в обратную сторону.'}],
-hackNote:'List comprehension не только для списков: {x: x**2 for x in range(5)} даёт словарь, {x for x in items} — множество, (x for x in items) — генератор.',
-bonus:[{t:'h',x:'Генераторы'},{t:'p',x:'Круглые скобки вместо квадратных дают <strong>генератор</strong> — «ленивую» последовательность, которая не занимает память:'},{t:'code',title:'генератор экономит память',code:'# список: всё сразу в памяти\nbig_list = [x ** 2 for x in range(1000000)]\n\n# генератор: по одному, по требованию\nbig_gen = (x ** 2 for x in range(1000000))\n\nfor x in big_gen:\n    if x > 100: break',out:'(генератор не занимает гигабайты памяти)'}]
-},
-{num:'16',title:'Модули, пакеты, pip',tag:'Глава 6 · import, from, as, pip install',minutes:13,
-theory:[
-{t:'p',x:'<strong>Модуль</strong> в Python — это любой .py файл. <strong>Пакет</strong> — папка с модулями и файлом <code>__init__.py</code>. Модули подключаются через <code>import</code>.'},
-{t:'code',title:'способы импорта',code:'# 1. Импорт всего модуля\nimport math\nprint(math.pi)          # 3.1415...\nprint(math.sqrt(16))    # 4.0\n\n# 2. Импорт конкретного элемента\nfrom math import pi, sqrt\nprint(pi)               # без math.\n\n# 3. Псевдоним (alias)\nimport numpy as np\narr = np.array([1, 2, 3])\n\n# 4. Импорт всего (не рекомендуется)\nfrom math import *',out:'3.141592653589793\n4.0\n3.141592653589793'},
-{t:'h',x:'Пакетный менеджер pip'},
-{t:'p',x:'<strong>pip</strong> — стандартный менеджер пакетов Python. Устанавливает библиотеки из PyPI (Python Package Index).'},
-{t:'table',head:['Команда','Действие'],rows:[['<code>pip install requests</code>','установить библиотеку'],['<code>pip uninstall requests</code>','удалить'],['<code>pip list</code>','список установленных'],['<code>pip install -r requirements.txt</code>','установить всё из файла'],['<code>pip install requests==2.31.0</code>','конкретная версия']]},
-{t:'h',x:'Виртуальное окружение'},
-{t:'p',x:'<strong>venv</strong> создаёт изолированное окружение для проекта. У каждого проекта — свои библиотеки и свои версии.'},
-{t:'code',title:'создание и активация venv',code:'# создать окружение\npython -m venv .venv\n\n# активировать (Linux/Mac)\nsource .venv/bin/activate\n\n# активировать (Windows)\n.venv\\Scripts\\activate\n\n# теперь pip ставит в изолированное окружение\npip install requests\n\n# выйти\ndeactivate',out:'(окружение активировано — все пакеты изолированы)'}
-],
-ex:[
-{t:'quiz',q:'Что делает from math import pi?',opts:['Импортирует весь модуль math','Импортирует только константу pi','Создаёт псевдоним pi','Удаляет math.pi'],a:1,why:'from ... import ... импортирует конкретные элементы. После этого pi доступна напрямую, без math.'},
-{t:'quiz',q:'Зачем нужно виртуальное окружение?',opts:['Для ускорения программы','Для изоляции пакетов разных проектов','Для компиляции кода','Для защиты от вирусов'],a:1,why:'У каждого проекта свои версии библиотек. Без venv они конфликтуют: проекту A нужен requests 2.0, проекту B — 2.30. venv решает это.'}
-],
-hacks:[{f:'import math vs from math import pi',b:'import math — весь модуль, доступ через math.pi. from math import pi — только pi, без префикса. import math as m — псевдоним.'},{f:'requirements.txt',b:'Список всех зависимостей проекта с версиями. pip install -r requirements.txt разворачивает проект с нуля на другой машине.'},{f:'venv — изоляция',b:'python -m venv .venv создаёт папку с изолированным Python. Каждый проект — в своей папке .venv, без конфликтов.'}],
-hackNote:'Никогда не ставьте пакеты глобально через sudo pip install. Всегда используйте venv или современные альтернативы: poetry, uv, pipenv.',
-bonus:[{t:'h',x:'Современные альтернативы pip'},{t:'table',head:['Инструмент','Особенность'],rows:[['pip','стандарт, есть везде'],['venv','встроенная изоляция'],['uv','очень быстрый, на Rust'],['poetry','красивые lock-файлы'],['pipenv','объединяет pip и venv'],['conda','для data science, управляет не только Python']}]
-},
-{num:'17',title:'Работа со строками',tag:'Глава 7 · методы строк, срезы, форматирование',minutes:14,
-theory:[
-{t:'p',x:'Строки в Python — <strong>неизменяемые</strong> последовательности символов в кодировке Unicode. Все «изменяющие» методы возвращают новую строку, не трогая оригинал.'},
-{t:'code',title:'основные методы строк',code:'s = "  Привет, Мир!  "\n\nprint(s.strip())         # убрать пробелы по краям\nprint(s.lower())         # в нижний регистр\nprint(s.upper())         # в верхний регистр\nprint(s.replace("Мир", "Python"))\nprint(s.split(","))      # разбить по разделителю\nprint(" ".join(["a","b","c"]))  # склеить\nprint(s.find("Мир"))     # позиция подстроки\nprint("Мир" in s)        # проверка',out:'Привет, Мир!\n  привет, мир!  \n  ПРИВЕТ, МИР!  \n  Привет, Python!  \n[\'  Привет\', \' Мир!  \']\na b c\n9\nTrue'},
-{t:'h',x:'Срезы (slicing)'},
-{t:'code',title:'срезы строк',code:'s = "Python"\nprint(s[0])       # P\nprint(s[-1])      # n\nprint(s[1:4])     # yth\nprint(s[:3])      # Pyt (с начала)\nprint(s[3:])      # hon (до конца)\nprint(s[::-1])    # nohtyP (развёрнутая)',out:'P\nn\nyth\nPyt\nhon\nnohtyP'},
-{t:'h',x:'Форматирование строк'},
-{t:'table',head:['Способ','Пример','Версия'],rows:[['f-строка','f"Привет, {name}!"','Python 3.6+'],['<code>.format()</code>','"Привет, {}!".format(name)','Python 3.0+'],['<code>%</code>-форматирование','"Привет, %s!" % name','устаревший']]}
-],
-ex:[
-{t:'quiz',q:'Что вернёт "hello".replace("l", "L")?',opts:['"heLLo"','"heLlo"','"hello" (ничего не изменилось)','ошибка'],a:0,why:'replace заменяет ВСЕ вхождения. В слове "hello" две буквы "l", обе заменятся на "L".'},
-{t:'input',q:'Что вернёт "Python"[::-1]?',answers:['nohtyP'],ph:'строка',why:'Срез [::-1] означает «шаг -1», то есть проход строки с конца в начало. Получаем перевёрнутую строку.'}
-],
-hacks:[{f:'Строки неизменяемые',b:'s.upper() не меняет s, а возвращает новую строку. Чтобы «изменить» — присвойте: s = s.upper().'},{f:'[::-1] — переворот',b:'Срез с шагом -1 разворачивает строку (или список) задом наперёд. Универсальный трюк.'},{f:'split + join',b:'split разделяет строку на список, join склеивает список в строку. Часто работают в паре: " ".join(text.split()).'}],
-hackNote:'В отличие от JS, в Python строка — это последовательность Unicode-символов, а не байт. Для работы с байтами есть отдельный тип bytes.',
-bonus:[{t:'h',x:'Все популярные методы строк'},{t:'table',head:['Метод','Назначение'],rows:[['<code>.strip(), .lstrip(), .rstrip()</code>','убрать пробелы'],['<code>.lower(), .upper(), .title()</code>','регистр'],['<code>.replace(old, new)</code>','замена'],['<code>.split(sep), .join()</code>','разделение/склеивание'],['<code>.find(sub), .count(sub)</code>','поиск'],['<code>.startswith(), .endswith()</code>','проверка начала/конца'],['<code>.isdigit(), .isalpha()</code>','проверка символов'],['<code>.encode(), .decode()</code>','работа с байтами']}]
-},
-{num:'18',title:'Работа с файлами',tag:'Глава 9 · open(), with, режимы r/w/a, CSV, JSON',minutes:15,
-theory:[
-{t:'p',x:'Для работы с файлами используется функция <strong>open()</strong>. Золотой стандарт — конструкция <code>with</code>: она автоматически закрывает файл, даже если внутри произошла ошибка.'},
-{t:'code',title:'запись и чтение',code:'# запись\nwith open("data.txt", "w", encoding="utf-8") as f:\n    f.write("первая строка\\n")\n    print("вторая строка", file=f)\n\n# чтение\nwith open("data.txt", encoding="utf-8") as f:\n    content = f.read()           # весь файл\n    print(content)',out:'первая строка\nвторая строка'},
-{t:'table',head:['Режим','Действие'],rows:[['<code>"r"</code>','чтение (по умолчанию)'],['<code>"w"</code>','запись, СТИРАЕТ содержимое'],['<code>"a"</code>','дозапись в конец'],['<code>"r+"</code>','чтение и запись'],['<code>"b"</code>','бинарный режим: "rb", "wb"']]},
-{t:'h',x:'Способы чтения'},
-{t:'list',items:[
-'<code>f.read()</code> — весь файл одной строкой',
-'<code>f.readline()</code> — одна строка',
-'<code>f.readlines()</code> — список строк',
-'<code>for line in f:</code> — лениво, по одной (рекомендуется для больших файлов)']},
-{t:'h',x:'CSV и JSON'},
-{t:'code',title:'модули csv и json',code:'import csv, json\n\n# CSV\nwith open("data.csv", "w", newline="", encoding="utf-8") as f:\n    writer = csv.writer(f)\n    writer.writerow(["имя", "возраст"])\n    writer.writerow(["Аня", 25])\n\n# JSON\ndata = {"name": "Аня", "age": 25}\nwith open("data.json", "w", encoding="utf-8") as f:\n    json.dump(data, f, ensure_ascii=False, indent=2)',out:'(файлы созданы)'}
-],
-ex:[
-{t:'quiz',q:'Зачем использовать with open() as f:',opts:['Файл закроется автоматически, даже при ошибке','Ускоряет чтение','Это требование синтаксиса','Позволяет читать бинарные данные'],a:0,why:'with — контекстный менеджер: при выходе из блока он сам вызывает f.close(). Забыть закрыть файл невозможно.'},
-{t:'quiz',q:'Какой режим стирает содержимое файла перед записью?',opts:['"r"','"w"','"a"','"x"'],a:1,why:'Режим "w" (write) создаёт новый файл или СТИРАЕТ старый. Чтобы дописать к существующему — используйте "a".'}
-],
-hacks:[{f:'with — телохранитель',b:'with open() as f — файл закроется сам, даже если внутри что-то упало. Ручной f.close() больше не нужен.'},{f:'«w» стирает!',b:'Режим "w" очищает файл перед записью. Хотите сохранить старое — берите "a" (append). "x" создаёт новый и падает, если файл уже есть.'},{f:'encoding="utf-8"',b:'Всегда указывайте кодировку явно. На Windows по умолчанию cp1251, и русский текст станет кракозябрами.'}],
-hackNote:'Чтение больших файлов через for line in f: — ленивое: в памяти только одна строка. read() загружает весь файл — для больших файлов это миллионы байт в памяти.',
-bonus:[{t:'h',x:'pathlib — современный подход'},{t:'p',x:'Вместо os.path используйте модуль pathlib:'},{t:'code',title:'pathlib в действии',code:'from pathlib import Path\n\np = Path("data.txt")\n\n# чтение/запись одной строкой\ntext = p.read_text(encoding="utf-8")\np.write_text("новая строка", encoding="utf-8")\n\n# проверка\nif p.exists():\n    print("файл есть")\n\n# склеивание путей\nconfig = Path.home() / ".myapp" / "config.json"\nprint(config)',out:'(работа с путями)'}]
+const topics = [
+  {
+    num: "01",
+    title: "Введение в Python",
+    tag: "Глава 1 · скриптовый язык, интерпретатор",
+    theory: `
+      <p><strong>Python</strong> — скриптовый язык программирования, созданный Гвидо Ван Россумом в 1991 году. Программы на Python называют <strong>скриптами</strong>.</p>
+      <div class="section-title">Как выполняется программа</div>
+      <ul>
+        <li>Вы пишете код в текстовом редакторе</li>
+        <li>Запускаете: <code>python script.py</code></li>
+        <li>Интерпретатор транслирует код в байткод</li>
+        <li>Виртуальная машина выполняет инструкции</li>
+      </ul>
+      <div class="section-title">Особенности Python</div>
+      <ul>
+        <li><strong>Интерпретируемый</strong> — запускается без компиляции</li>
+        <li><strong>Кроссплатформенный</strong> — работает на Windows, Mac, Linux</li>
+        <li><strong>Динамическая типизация</strong> — типы определяются автоматически</li>
+        <li><strong>Автоматическое управление памятью</strong> — сборщик мусора</li>
+      </ul>
+      <div class="note info"><strong>💡 Актуальная версия:</strong> Python 3.14 (октябрь 2025). Python 2.x устарел с 2020 года.</div>
+    `,
+    exercises: [
+      {type: "quiz", q: "Какая версия Python считается устаревшей?", options: ["Python 3.14", "Python 3.12", "Python 3.10", "Python 2.7"], answer: 3, explanation: "Python 2.7 официально устарел с 1 января 2020 года. Все современные проекты используют Python 3.x."},
+      {type: "quiz", q: "Как запускается программа на Python?", options: ["Компилируется в .exe файл", "Интерпретатором, который выполняет код построчно", "Только в браузере", "Через специальную IDE"], answer: 1, explanation: "Python — интерпретируемый язык. Код выполняется интерпретатором строка за строкой без предварительной компиляции."}
+    ],
+    hacks: [
+      {front: "Python = скрипт", back: "Код Python — это текст. Для запуска нужен интерпретатор, а не компиляция в .exe"},
+      {front: "Кроссплатформа", back: "Один и тот же код работает на Windows, macOS и Linux без изменений"},
+      {front: "Байткод", back: "Перед выполнением код транслируется в промежуточный байткод — это делает Python «полу-компилируемым»"}
+    ],
+    note: "Python не компилируется в исполняемый файл — его всегда запускает интерпретатор, установленный на машине."
+  },
+  {
+    num: "02",
+    title: "Первая программа и синтаксис",
+    tag: "Глава 2 · print, отступы, комментарии",
+    theory: `
+      <p>Первая программа на любом языке — <strong>Hello, World!</strong>. В Python она занимает одну строку благодаря функции <code>print()</code>.</p>
+      <pre><code># Моя первая программа
+print("Hello, World!")
+print("Привет, Python!")</code></pre>
+      <div class="section-title">Основы синтаксиса</div>
+      <ul>
+        <li><strong>Регистр важен:</strong> <code>print</code> и <code>Print</code> — разные вещи</li>
+        <li><strong>Комментарии</strong> начинаются с символа <code>#</code> — всё после него игнорируется</li>
+        <li><strong>Отступы задают блоки</strong> кода (обычно 4 пробела) — это часть синтаксиса!</li>
+        <li><strong>Точка с запятой не нужна</strong> — инструкции разделяются переводом строки</li>
+      </ul>
+      <div class="note warn"><strong>⚠️ IndentationError</strong> — самая частая ошибка новичков. Python строго следит за согласованностью отступов. Нельзя смешивать пробелы и табы!</div>
+    `,
+    exercises: [
+      {type: "quiz", q: "Что выведет этот код?\n\nprint(\"Hello\")\n# print(\"World\")\nprint(\"!\")", options: ["Hello World !", "Hello !", "Hello", "Ошибка"], answer: 1, explanation: "Строка с символом # — это комментарий, она не выполняется. Выводятся только две активные инструкции print."},
+      {type: "input", q: "Что выведет код?\n\nprint(2 + 2)", answer: "4", explanation: "Python вычисляет выражение 2 + 2 = 4 и выводит результат."}
+    ],
+    hacks: [
+      {front: "print() — ваш друг", back: "Не понимаете, что происходит? Добавьте print(переменная) — в 90% случаев это покажет ошибку"},
+      {front: "# = невидимый код", back: "Всё после # интерпретатор игнорирует. Используйте для пояснений и временного отключения строк"},
+      {front: "4 пробела = стандарт", back: "PEP 8 (стандарт Python) рекомендует 4 пробела на уровень отступа. Редакторы делают это автоматически"}
+    ],
+    note: "В Python отступы — это не украшение, а часть синтаксиса. Код без правильных отступов просто не запустится."
+  },
+  {
+    num: "03",
+    title: "Переменные и типы данных",
+    tag: "Глава 2 · int, float, str, bool, None",
+    theory: `
+      <p>Переменная в Python — это <strong>имя, привязанное к объекту</strong>. Тип есть у значения, а не у имени: одну переменную можно последовательно привязать к числу, строке, списку.</p>
+      <pre><code>x = 10          # теперь x — int
+print(type(x))  # &lt;class 'int'&gt;
+
+x = "десять"    # а теперь x — str
+print(type(x))  # &lt;class 'str'&gt;</code></pre>
+      <div class="section-title">Основные типы данных</div>
+      <table>
+        <tr><th>Тип</th><th>Пример</th><th>Описание</th></tr>
+        <tr><td><code>int</code></td><td>42, -7, 10**100</td><td>целые любой длины</td></tr>
+        <tr><td><code>float</code></td><td>3.14, 2.0</td><td>дробные числа</td></tr>
+        <tr><td><code>str</code></td><td>"привет"</td><td>строки (текст)</td></tr>
+        <tr><td><code>bool</code></td><td>True, False</td><td>логические значения</td></tr>
+        <tr><td><code>NoneType</code></td><td>None</td><td>отсутствие значения</td></tr>
+      </table>
+      <div class="section-title">Правила именования</div>
+      <ul>
+        <li><strong>snake_case:</strong> <code>user_name</code>, <code>total_price</code> (стандарт)</li>
+        <li>Может содержать буквы, цифры и <code>_</code>, но НЕ начинается с цифры</li>
+        <li>Python регистрозависим: <code>userName</code> и <code>username</code> — разные переменные</li>
+        <li>Нельзя использовать ключевые слова: <code>if</code>, <code>for</code>, <code>class</code> и т.д.</li>
+      </ul>
+    `,
+    exercises: [
+      {type: "quiz", q: "Что выведет код?\n\nx = 5\nx = \"пять\"\nprint(type(x).__name__)", options: ["int", "str", "5", "Будет ошибка"], answer: 1, explanation: "Python позволяет перепривязать имя к значению другого типа. Последнее присваивание — строка, поэтому type(x) возвращает str."},
+      {type: "input", q: "Какой тип данных у значения True?", answer: "bool", explanation: "True и False — это булевы значения, их тип называется bool."}
+    ],
+    hacks: [
+      {front: "Имя = бирка", back: "Переменная не «коробка», а бирка, приклеенная к объекту. x = 5 клеит бирку «x» на число 5"},
+      {front: "snake_case", back: "В Python принят стиль с подчёркиваниями: user_name, total_price, а не userName"},
+      {front: "type(x).__name__", back: "Хитрый способ получить имя типа строкой: type(42).__name__ вернёт 'int'"}
+    ],
+    note: "Python динамически типизирован: проверка типов происходит в момент выполнения, а не при компиляции. Ошибки типа всплывают во время работы программы."
+  },
+  {
+    num: "04",
+    title: "Консольный ввод и вывод",
+    tag: "Глава 2 · input(), print(), f-строки",
+    theory: `
+      <p>Для вывода в консоль используется <strong>print()</strong>, для ввода — <strong>input()</strong>. Важнейшее правило: <code>input()</code> <strong>всегда возвращает строку</strong>, даже если ввести число.</p>
+      <pre><code>name = input("Как тебя зовут? ")
+age = int(input("Сколько лет? "))  # преобразуем в int
+
+print("Привет,", name)
+print(f"Тебе {age} лет")  # f-строка
+print("а", "б", "в", sep="-")  # свой разделитель</code></pre>
+      <div class="section-title">Параметры print()</div>
+      <table>
+        <tr><th>Параметр</th><th>Назначение</th><th>Пример</th></tr>
+        <tr><td><code>sep</code></td><td>разделитель между аргументами</td><td><code>print("a", "b", sep="-")</code> → a-b</td></tr>
+        <tr><td><code>end</code></td><td>что выводить в конце</td><td><code>print("x", end="!")</code> → x!</td></tr>
+      </table>
+      <div class="section-title">f-строки — современный способ форматирования</div>
+      <p>Буква <code>f</code> перед строкой позволяет вставлять выражения прямо в фигурных скобках:</p>
+      <pre><code>name = "Аня"
+age = 25
+print(f"Привет, {name}! Тебе {age} лет.")
+print(f"Через год: {age + 1}")</code></pre>
+    `,
+    exercises: [
+      {type: "quiz", q: "Пользователь ввёл 5. Какого типа значение в x после x = input()?", options: ["int", "str", "float", "Зависит от ввода"], answer: 1, explanation: "input() ВСЕГДА возвращает строку. Даже если ввести число 5, получится строка '5'. Для преобразования в число используйте int(input())."},
+      {type: "input", q: "Что выведет: print('a', 'b', 'c', sep='|')", answer: "a|b|c", explanation: "Параметр sep задаёт разделитель между аргументами. По умолчанию это пробел, здесь — вертикальная черта."}
+    ],
+    hacks: [
+      {front: "input всегда врёт", back: "input() возвращает только строки. Ввели «5» — получили '5'. Нужно число — оборачивайте: int(input())"},
+      {front: "f-строки — магия", back: 'f"Привет, {name}!" — самый читаемый способ вставить переменную. Внутри скобок работает любой код'},
+      {front: "sep и end", back: "sep — разделитель аргументов, end — окончание строки. end='' отменяет перевод строки"}
+    ],
+    note: "Старый способ — конкатенация строк: 'Привет, ' + name. Современный — f-строки: быстрее, короче и поддерживают форматирование."
+  },
+  {
+    num: "05",
+    title: "Арифметические операции",
+    tag: "Глава 2 · +, -, *, /, //, %, **",
+    theory: `
+      <p>Python поддерживает все стандартные арифметические операции. Важная особенность: оператор <code>/</code> <strong>всегда возвращает float</strong>, даже если делится нацело.</p>
+      <div class="section-title">Таблица операций</div>
+      <table>
+        <tr><th>Оператор</th><th>Пример</th><th>Результат</th></tr>
+        <tr><td><code>+</code></td><td>3 + 2</td><td>5</td></tr>
+        <tr><td><code>-</code></td><td>3 - 2</td><td>1</td></tr>
+        <tr><td><code>*</code></td><td>3 * 2</td><td>6</td></tr>
+        <tr><td><code>/</code></td><td>7 / 2</td><td>3.5 (всегда float!)</td></tr>
+        <tr><td><code>//</code></td><td>7 // 2</td><td>3 (целая часть)</td></tr>
+        <tr><td><code>%</code></td><td>7 % 2</td><td>1 (остаток)</td></tr>
+        <tr><td><code>**</code></td><td>2 ** 10</td><td>1024 (степень)</td></tr>
+      </table>
+      <div class="note warn"><strong>⚠️ Округление //:</strong> Оператор <code>//</code> всегда округляет вниз: <code>7 // 2 = 3</code>, но <code>-7 // 2 = -4</code> (не -3!).</div>
+      <div class="section-title">Приоритет операций</div>
+      <p>Сначала <code>**</code> (степень), потом <code>*, /, //, %</code>, затем <code>+, -</code>. Для изменения порядка используйте скобки.</p>
+    `,
+    exercises: [
+      {type: "input", q: "Что выведет: print(10 / 2)", answer: "5.0", explanation: "Оператор / ВСЕГДА возвращает float. 10 / 2 = 5.0, а не 5. Для целого результата используйте //."},
+      {type: "input", q: "Что выведет: print(-7 // 2)", answer: "-4", explanation: "// округляет вниз до ближайшего целого. -7 / 2 = -3.5, округление вниз даёт -4."},
+      {type: "input", q: "Что выведет: print(2 + 3 * 4)", answer: "14", explanation: "Умножение имеет приоритет: 3 * 4 = 12, затем 2 + 12 = 14."}
+    ],
+    hacks: [
+      {front: "/ всегда float", back: "Обычное деление всегда даёт float. Даже 10 / 2 = 5.0. Для целого деления используйте //"},
+      {front: "// вниз, не к нулю", back: "-7 // 2 = -4, а не -3. Округление всегда вниз, к меньшему целому"},
+      {front: "** = степень", back: "2 ** 10 = 1024. Работает и с дробными: 9 ** 0.5 = 3.0 (квадратный корень)"}
+    ],
+    note: "Правило приоритета: скобки → степень → умножение/деление → сложение/вычитание. Это универсально для всех языков программирования."
+  },
+  {
+    num: "06",
+    title: "Условные выражения",
+    tag: "Глава 2 · if, elif, else, тернарник",
+    theory: `
+      <p>Условие в Python записывается через <code>if / elif / else</code>. После условия ставится <strong>двоеточие</strong>, а тело блока имеет отступ.</p>
+      <pre><code>age = 17
+
+if age &gt;= 18:
+    print("взрослый")
+elif age &gt;= 14:
+    print("подросток")
+else:
+    print("ребёнок")</code></pre>
+      <div class="section-title">Логические операторы</div>
+      <table>
+        <tr><th>Оператор</th><th>Смысл</th><th>Пример</th></tr>
+        <tr><td><code>and</code></td><td>логическое И</td><td>x &gt; 0 and x &lt; 10</td></tr>
+        <tr><td><code>or</code></td><td>логическое ИЛИ</td><td>x == 0 or x == 1</td></tr>
+        <tr><td><code>not</code></td><td>логическое НЕ</td><td>not is_ready</td></tr>
+        <tr><td><code>== !=</code></td><td>равно / не равно</td><td>a == b</td></tr>
+      </table>
+      <div class="section-title">Тернарное выражение</div>
+      <p>Короткая форма if в одну строку:</p>
+      <pre><code>status = "взрослый" if age &gt;= 18 else "несовершеннолетний"</code></pre>
+      <div class="note warn"><strong>⚠️ Не путайте = и ==:</strong> <code>=</code> — присваивание, <code>==</code> — сравнение. Самая частая ошибка: написать <code>if x = 5</code> вместо <code>if x == 5</code>.</div>
+    `,
+    exercises: [
+      {type: "quiz", q: "Что выведет код?\n\nx = 5\nif x &gt; 10:\n    print('A')\nelif x &gt; 3:\n    print('B')\nelif x &gt; 0:\n    print('C')\nelse:\n    print('D')", options: ["A", "B", "C", "B и C"], answer: 1, explanation: "elif проверяются по порядку, и выполняется только ПЕРВЫЙ подходящий. x=5 &gt; 3 — выводится B, остальные пропускаются."},
+      {type: "input", q: "Что вернёт: 'OK' if 2 &gt; 1 else 'NO'", answer: "OK", explanation: "Тернарник читается «значение если условие иначе значение». 2 &gt; 1 — истина, возвращаем первую часть."}
+    ],
+    hacks: [
+      {front: "Сверху вниз", back: "elif проверяются по порядку. Как только одно условие истинно — остальные пропускаются. Ставьте строгие условия выше"},
+      {front: "Тернарник наоборот", back: "В Python: значение if условие else значение. Сначала ЧТО вернуть, потом ЕСЛИ"},
+      {front: "and и or ленивые", back: "and не вычисляет второй аргумент, если первый ложен. or — если первый истинен"}
+    ],
+    note: "В Python до версии 3.10 НЕ было оператора switch/case. Для множества веток используйте if/elif или новый match (Python 3.10+)."
+  },
+  {
+    num: "07",
+    title: "Циклы for и while",
+    tag: "Глава 2 · обход коллекций, range, break",
+    theory: `
+      <p>В Python два вида циклов: <strong>for</strong> — для обхода коллекций, <strong>while</strong> — для повторения по условию.</p>
+      <div class="section-title">Цикл for</div>
+      <pre><code># Обход строки
+for ch in "abc":
+    print(ch)
+
+# Обход диапазона
+for i in range(5):      # 0, 1, 2, 3, 4
+    print(i)
+
+for i in range(2, 8, 2):  # 2, 4, 6 (шаг 2)
+    print(i)</code></pre>
+      <div class="section-title">Функция range()</div>
+      <p><code>range(старт, стоп, шаг)</code> — генерирует последовательность чисел. <strong>Стоп НЕ включается!</strong></p>
+      <ul>
+        <li><code>range(5)</code> → 0, 1, 2, 3, 4</li>
+        <li><code>range(2, 8)</code> → 2, 3, 4, 5, 6, 7</li>
+        <li><code>range(0, 10, 2)</code> → 0, 2, 4, 6, 8</li>
+      </ul>
+      <div class="section-title">Цикл while</div>
+      <pre><code>n = 3
+while n &gt; 0:
+    print(n)
+    n -= 1
+print("старт!")</code></pre>
+      <div class="section-title">break и continue</div>
+      <ul>
+        <li><code>break</code> — немедленный выход из цикла</li>
+        <li><code>continue</code> — пропустить остаток текущей итерации</li>
+      </ul>
+    `,
+    exercises: [
+      {type: "input", q: "Что выведет код?\n\ntotal = 0\nfor i in range(1, 5):\n    total += i\nprint(total)", answer: "10", explanation: "range(1, 5) даёт 1, 2, 3, 4 (стоп 5 НЕ включается). Сумма: 1+2+3+4 = 10."},
+      {type: "input", q: "Сколько раз выполнится тело цикла?\n\nfor i in range(3):\n    print('привет')", answer: "3", explanation: "range(3) = 0, 1, 2 — три значения, три итерации."}
+    ],
+    hacks: [
+      {front: "range «до, не включая»", back: "range(1, 5) = 1, 2, 3, 4. Правая граница ВСЕГДА исключена. range(n) — это n итераций"},
+      {front: "for = «для каждого»", back: "for item in list читается как «для каждого элемента из списка». Никаких i=0; i&lt;n не нужно"},
+      {front: "break vs continue", back: "break — полный выход из цикла. continue — пропуск текущей итерации, переход к следующей"}
+    ],
+    note: "В Python нет классического цикла for с тремя частями (for i=0; i&lt;10; i++). Вместо него — for i in range(10)."
+  },
+  {
+    num: "08",
+    title: "Функции",
+    tag: "Глава 2 · def, return, параметры",
+    theory: `
+      <p>Функции объявляются ключевым словом <strong>def</strong>. Они могут принимать параметры и возвращать значение через <strong>return</strong>.</p>
+      <pre><code>def greet(name, greeting="Привет"):
+    """Строка документации (docstring)."""
+    return f"{greeting}, {name}!"
+
+print(greet("Аня"))
+print(greet("Боря", "Здорово"))
+print(greet(greeting="Хай", name="Вера"))  # именованные аргументы</code></pre>
+      <div class="section-title">Виды параметров</div>
+      <table>
+        <tr><th>Тип</th><th>Синтаксис</th><th>Смысл</th></tr>
+        <tr><td>Позиционные</td><td>def f(a, b)</td><td>передаются по порядку</td></tr>
+        <tr><td>По умолчанию</td><td>def f(a, b=2)</td><td>b можно не передавать</td></tr>
+        <tr><td>Именованные</td><td>f(b=3, a=1)</td><td>порядок не важен</td></tr>
+      </table>
+      <div class="note warn"><strong>⚠️ Ловушка изменяемых дефолтов:</strong> <code>def f(items=[])</code> — список создаётся ОДИН РАЗ и накапливается между вызовами. Правильно: <code>items=None</code>, внутри <code>if items is None: items = []</code></div>
+    `,
+    exercises: [
+      {type: "quiz", q: "Что вернёт функция без return?\n\ndef f():\n    x = 5\n\nresult = f()\nprint(result)", options: ["0", "5", "None", "Будет ошибка"], answer: 2, explanation: "Без return функция возвращает None. Это обычное значение, не ошибка."},
+      {type: "input", q: "Что выведет код?\n\ndef add(a, b=2):\n    return a + b\n\nprint(add(3))", answer: "5", explanation: "b по умолчанию = 2, поэтому add(3) это add(3, 2) = 5."}
+    ],
+    hacks: [
+      {front: "def = define", back: "def имя(): — «определи функцию». При определении код НЕ выполняется — только при вызове"},
+      {front: "return останавливает", back: "Первый сработавший return завершает функцию. Всё после него в той же ветке — мёртвый код"},
+      {front: "Ловушка []", back: "Изменяемый аргумент по умолчанию (x=[]) создаётся один раз. Используйте x=None + if x is None: x=[]"}
+    ],
+    note: "Функции в Python — объекты первого класса. Их можно передавать как аргументы, возвращать из функций и вешать на них атрибуты."
+  },
+  {
+    num: "09",
+    title: "Списки и кортежи",
+    tag: "Глава 5 · list, tuple, методы, срезы",
+    theory: `
+      <p><strong>Список (list)</strong> — изменяемая упорядоченная коллекция. <strong>Кортеж (tuple)</strong> — то же самое, но неизменяемый.</p>
+      <pre><code># Списки — квадратные скобки
+fruits = ["яблоко", "груша", "слива"]
+print(fruits[0])      # яблоко
+print(fruits[-1])     # слива (последний)
+print(fruits[1:3])    # срез: ["груша", "слива"]
+
+fruits.append("апельсин")  # добавить в конец
+fruits.remove("груша")     # удалить по значению
+
+# Кортежи — круглые скобки (неизменяемые)
+coords = (5.2, 3.1)
+print(coords[0])  # 5.2
+# coords[0] = 7   # TypeError!</code></pre>
+      <div class="section-title">Основные методы list</div>
+      <table>
+        <tr><th>Метод</th><th>Действие</th></tr>
+        <tr><td><code>.append(x)</code></td><td>добавить x в конец</td></tr>
+        <tr><td><code>.insert(i, x)</code></td><td>вставить x на позицию i</td></tr>
+        <tr><td><code>.pop()</code></td><td>удалить и вернуть последний</td></tr>
+        <tr><td><code>.remove(x)</code></td><td>удалить первое вхождение x</td></tr>
+        <tr><td><code>.sort()</code></td><td>отсортировать на месте</td></tr>
+        <tr><td><code>.reverse()</code></td><td>развернуть</td></tr>
+      </table>
+      <div class="note warn"><strong>⚠️ b = a — не копия!</strong> Для списков присваивание создаёт вторую ссылку. Нужна копия — пишите <code>b = a[:]</code> или <code>list(a)</code></div>
+    `,
+    exercises: [
+      {type: "quiz", q: "Что вернёт fruits[1:3] для списка ['a', 'b', 'c', 'd']?", options: ["['b', 'c', 'd']", "['b', 'c']", "['a', 'b', 'c']", "['c', 'd']"], answer: 1, explanation: "Срез [1:3] берёт элементы с индексами 1 и 2 (правая граница НЕ включается). Это 'b' и 'c'."},
+      {type: "input", q: "Что выведет: print(len((1, 2, 3)))", answer: "3", explanation: "Кортеж из трёх элементов. len() возвращает количество элементов."}
+    ],
+    hacks: [
+      {front: "[] = список, () = кортеж", back: "Квадратные скобки — изменяемый список. Круглые — неизменяемый кортеж"},
+      {front: "Отрицательные индексы", back: "lst[-1] — последний элемент, lst[-2] — предпоследний. Очень удобно"},
+      {front: "b = a опасно", back: "Для списков b = a даёт две ссылки на один объект. Копируйте через b = a[:] или list(a)"}
+    ],
+    note: "Кортежи работают быстрее списков и занимают меньше памяти. Если данные не должны меняться — используйте tuple."
+  },
+  {
+    num: "10",
+    title: "Словари и множества",
+    tag: "Глава 5 · dict, set, методы",
+    theory: `
+      <p><strong>Словарь (dict)</strong> хранит пары «ключ–значение». <strong>Множество (set)</strong> — коллекция уникальных элементов.</p>
+      <pre><code># Словарь
+user = {
+    "name": "Аня",
+    "age": 25,
+    "city": "Москва"
 }
+
+print(user["name"])        # Аня
+user["age"] = 26           # изменение
+user["job"] = "dev"        # добавление
+print(user.get("phone", "нет"))  # безопасно
+
+# Множество
+tags = {"python", "code", "python"}  # дубликат пропадёт
+print(tags)  # {'python', 'code'}
+
+tags.add("web")
+print("python" in tags)  # True</code></pre>
+      <div class="section-title">Методы dict</div>
+      <table>
+        <tr><th>Метод</th><th>Смысл</th></tr>
+        <tr><td><code>d[key]</code></td><td>получить значение (падает если нет)</td></tr>
+        <tr><td><code>d.get(k, def)</code></td><td>безопасное получение</td></tr>
+        <tr><td><code>d.keys()</code></td><td>все ключи</td></tr>
+        <tr><td><code>d.values()</code></td><td>все значения</td></tr>
+        <tr><td><code>d.items()</code></td><td>пары (ключ, значение)</td></tr>
+      </table>
+      <div class="note warn"><strong>⚠️ {} — это словарь!</strong> Пустые фигурные скобки создают СЛОВАРЬ, а не множество. Пустое множество — только <code>set()</code></div>
+    `,
+    exercises: [
+      {type: "quiz", q: "Что вернёт d.get('нет', 'дефолт'), если ключа 'нет' нет в словаре?", options: ["None", "KeyError", "'дефолт'", "пустую строку"], answer: 2, explanation: "get(key, default) возвращает default, если ключа нет. Обычный d['нет'] упал бы с KeyError."},
+      {type: "quiz", q: "Что будет в результате {1, 2, 2, 3, 3, 3}?", options: ["{1, 2, 2, 3, 3, 3}", "{1, 2, 3}", "ошибка", "список"], answer: 1, explanation: "Множество автоматически убирает дубликаты. Остались только уникальные значения."}
+    ],
+    hacks: [
+      {front: "{} — словарь!", back: "Пустые {} создают СЛОВАРЬ. Пустое множество — только set(). Частая ловушка"},
+      {front: ".get() безопасен", back: "d.get(key, default) не падает с ошибкой. Всегда используйте вместо d[key] для необязательных ключей"},
+      {front: "Set — фейс-контроль", back: "В set не пустят дважды с одним значением. Идеально для «убрать дубликаты»"}
+    ],
+    note: "С Python 3.7 словари гарантированно сохраняют порядок вставки. Множества порядок НЕ гарантируют."
+  },
+  {
+    num: "11",
+    title: "Классы и объекты (ООП)",
+    tag: "Глава 3 · class, __init__, self",
+    theory: `
+      <p><strong>Класс</strong> — чертёж, шаблон. <strong>Объект</strong> (экземпляр) — конкретное воплощение класса.</p>
+      <pre><code>class Person:
+    def __init__(self, name, age):     # конструктор
+        self.name = name               # атрибут
+        self.age = age
+    
+    def greet(self):                   # метод
+        return f"Привет, я {self.name}!"
+
+tom = Person("Tom", 22)     # создание объекта
+print(tom.greet())
+print(tom.name)              # доступ к атрибуту</code></pre>
+      <div class="section-title">Что такое self</div>
+      <p><code>self</code> — ссылка на текущий объект. При вызове <code>tom.greet()</code> интерпретатор превращает это в <code>greet(tom)</code> — передаёт объект первым аргументом.</p>
+      <div class="section-title">Наследование</div>
+      <pre><code>class Animal:
+    def __init__(self, name):
+        self.name = name
+    def voice(self):
+        return "..."
+
+class Dog(Animal):           # наследование
+    def voice(self):         # переопределение
+        return f"{self.name}: гав!"
+
+dog = Dog("Рекс")
+print(dog.voice())  # Рекс: гав!</code></pre>
+    `,
+    exercises: [
+      {type: "quiz", q: "Что такое self в методе класса?", options: ["Ссылка на текущий объект", "Имя класса", "Глобальная переменная", "Имя модуля"], answer: 0, explanation: "Python передаёт объект первым аргументом: tom.greet() превращается в greet(tom). Через self метод работает с данными этого объекта."},
+      {type: "quiz", q: "Как класс Dog наследуется от Animal?", options: ["class Dog -&gt; Animal", "class Dog(Animal)", "class Dog: Animal", "class Dog extends Animal"], answer: 1, explanation: "В Python наследование записывается в круглых скобках после имени класса: class Child(Parent)."}
+    ],
+    hacks: [
+      {front: "Формочка и печенье", back: "Класс — формочка (одна). Объекты — печенье (много). Person() — «испечь новый объект»"},
+      {front: "self всегда первый", back: "При вызове tom.method() Python превращает это в method(tom). Поэтому self пишется первым параметром"},
+      {front: "__init__ — конструктор", back: "Метод __init__ запускается автоматически при создании объекта. В нём задают начальные атрибуты"}
+    ],
+    note: "В Python ВСЁ — объекты: числа, строки, функции и даже классы. Это единая модель языка."
+  },
+  {
+    num: "12",
+    title: "Обработка исключений",
+    tag: "Глава 4 · try/except/finally, raise",
+    theory: `
+      <p>Ошибки выполнения в Python называются <strong>исключениями</strong>. Конструкция <code>try/except</code> ловит их и не даёт программе упасть.</p>
+      <pre><code>try:
+    x = int("abc")                # рискованная операция
+except ValueError as e:
+    print("Ошибка:", e)
+except Exception as e:
+    print("Другая ошибка:", e)
+else:
+    print("Ошибок не было")       # если try прошёл
+finally:
+    print("finally — всегда")     # в любом случае</code></pre>
+      <div class="section-title">Порядок выполнения</div>
+      <table>
+        <tr><th>Блок</th><th>Когда выполняется</th></tr>
+        <tr><td><code>try</code></td><td>рискованный код — всегда первым</td></tr>
+        <tr><td><code>except</code></td><td>если возникло указанное исключение</td></tr>
+        <tr><td><code>else</code></td><td>если в try ничего не упало</td></tr>
+        <tr><td><code>finally</code></td><td>ВСЕГДА: закрыть файл/соединение</td></tr>
+      </table>
+      <div class="section-title">Генерация исключений</div>
+      <pre><code>class AgeError(Exception):
+    pass
+
+def set_age(age):
+    if age &lt; 0:
+        raise AgeError(f"Возраст не может быть {age}")
+    return age
+
+try:
+    set_age(-5)
+except AgeError as e:
+    print(e)  # Возраст не может быть -5</code></pre>
+    `,
+    exercises: [
+      {type: "quiz", q: "Какой блок try выполняется ВСЕГДА?", options: ["try", "except", "else", "finally"], answer: 3, explanation: "finally выполняется при любом исходе: была ошибка или нет. Поэтому там закрывают файлы и соединения."},
+      {type: "quiz", q: "Как выбросить своё исключение?", options: ["throw Error()", "raise ValueError('сообщение')", "except Error", "error('сообщение')"], answer: 1, explanation: "В Python исключения выбрасываются ключевым словом raise. Сообщение передаётся в конструктор класса."}
+    ],
+    hacks: [
+      {front: "Лесенка try", back: "try (попробуй) → except (поймай) → else (если ок) → finally (всегда). Четыре ступени"},
+      {front: "Лови конкретно", back: "except ValueError ловит только эту ошибку. Голый except: прячет баги. Ловите только то, что ожидаете"},
+      {front: "raise = пожар", back: "Если данные бессмысленны — raise ValueError('плохой возраст'). Понятная ошибка лучше тихого бага"}
+    ],
+    note: "Популярные исключения: ValueError, TypeError, KeyError, IndexError, ZeroDivisionError, FileNotFoundError, AttributeError."
+  },
+  {
+    num: "13",
+    title: "Работа с файлами",
+    tag: "Глава 9 · open(), with, режимы r/w/a",
+    theory: `
+      <p>Для работы с файлами используется функция <strong>open()</strong>. Золотой стандарт — конструкция <code>with</code>: она автоматически закрывает файл.</p>
+      <pre><code># Запись
+with open("data.txt", "w", encoding="utf-8") as f:
+    f.write("первая строка\\n")
+    print("вторая строка", file=f)
+
+# Чтение
+with open("data.txt", encoding="utf-8") as f:
+    content = f.read()  # весь файл
+    print(content)</code></pre>
+      <div class="section-title">Режимы открытия</div>
+      <table>
+        <tr><th>Режим</th><th>Действие</th></tr>
+        <tr><td><code>"r"</code></td><td>чтение (по умолчанию)</td></tr>
+        <tr><td><code>"w"</code></td><td>запись, СТИРАЕТ содержимое</td></tr>
+        <tr><td><code>"a"</code></td><td>дозапись в конец</td></tr>
+        <tr><td><code>"r+"</code></td><td>чтение и запись</td></tr>
+        <tr><td><code>"b"</code></td><td>бинарный режим: "rb", "wb"</td></tr>
+      </table>
+      <div class="section-title">Способы чтения</div>
+      <ul>
+        <li><code>f.read()</code> — весь файл одной строкой</li>
+        <li><code>f.readline()</code> — одна строка</li>
+        <li><code>f.readlines()</code> — список строк</li>
+        <li><code>for line in f:</code> — лениво, по одной (рекомендуется)</li>
+      </ul>
+      <div class="note warn"><strong>⚠️ Всегда указывайте кодировку!</strong> На Windows по умолчанию cp1251, и русский текст станет кракозябрами. Используйте <code>encoding="utf-8"</code></div>
+    `,
+    exercises: [
+      {type: "quiz", q: "Зачем использовать with open() as f?", options: ["Файл закроется автоматически, даже при ошибке", "Ускоряет чтение", "Это требование синтаксиса", "Позволяет читать бинарные данные"], answer: 0, explanation: "with — контекстный менеджер: при выходе из блока он сам вызывает f.close(). Забыть закрыть файл невозможно."},
+      {type: "quiz", q: "Какой режим стирает содержимое файла перед записью?", options: ['"r"', '"w"', '"a"', '"x"'], answer: 1, explanation: 'Режим "w" (write) создаёт новый файл или СТИРАЕТ старый. Чтобы дописать к существующему — используйте "a".'}
+    ],
+    hacks: [
+      {front: "with — телохранитель", back: "with open() as f — файл закроется сам, даже если внутри что-то упало. Ручной f.close() не нужен"},
+      {front: "«w» стирает!", back: 'Режим "w" очищает файл перед записью. Хотите сохранить старое — берите "a" (append)'},
+      {front: "encoding='utf-8'", back: "Всегда указывайте кодировку явно. Иначе на Windows русский текст превратится в кракозябры"}
+    ],
+    note: 'Чтение больших файлов через for line in f: — ленивое: в памяти только одна строка. read() загружает весь файл — для больших файлов это миллионы байт в памяти.'
+  }
 ];
 
-var KEY='pyMetanitV1';
-var solved=new Set();
-try{var _s=localStorage.getItem(KEY);if(_s)solved=new Set(JSON.parse(_s).solved||[]);}catch(e){}
-function save(){try{localStorage.setItem(KEY,JSON.stringify({solved:[...solved]}));}catch(e){}}
-function exId(ti,ei){return ti+'x'+ei;}
-function exTotal(){return TOPICS.reduce(function(s,t){return s+t.ex.length;},0);}
-function topicSolved(ti){return TOPICS[ti].ex.filter(function(_,ei){return solved.has(exId(ti,ei));}).length;}
-function topicDone(ti){return topicSolved(ti)===TOPICS[ti].ex.length;}
-var cur=null,celebrated=false;var toasted=new Set();
+const solved = new Set();
+const container = document.getElementById('topics');
 
-function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-function hl(src){
-  var e=esc(src);
-  var re=/(#[^\n]*)|((?:f|r|b|fr|rb)?'(?:[^'\\\n]|\\.)*'|(?:f|r|b|fr|rb)?"(?:[^"\\\n]|\\.)*")|\b(def|return|if|elif|else|for|while|in|class|import|from|as|try|except|finally|raise|with|pass|break|continue|lambda|None|True|False|and|or|not|is|global|nonlocal|del|yield|async|await|print|input|open|len|range|int|str|float|bool|list|dict|set|tuple|type|isinstance|self|super)\b|\b(\d+(?:\.\d+)?)\b|([A-Za-zА-Яа-яЁё_][\wА-Яа-яЁё]*)(?=\s*\()/g;
-  return e.replace(re,function(m,c,st,kw,num,fn){
-    if(c!==undefined)return '<span class="c">'+c+'</span>';
-    if(st!==undefined)return '<span class="s">'+st+'</span>';
-    if(kw!==undefined)return '<span class="k">'+kw+'</span>';
-    if(num!==undefined)return '<span class="n">'+num+'</span>';
-    if(fn!==undefined)return '<span class="f">'+fn+'</span>';
-    return m;});
+function updateProgress() {
+  const total = topics.reduce((sum, t) => sum + t.exercises.length, 0);
+  const done = solved.size;
+  const percent = Math.round((done / total) * 100);
+  document.getElementById('progressText').textContent = `${done} из ${total}`;
+  const fill = document.getElementById('progressFill');
+  fill.style.width = percent + '%';
+  fill.textContent = percent > 10 ? percent + '%' : '';
+  if (done === total) {
+    setTimeout(() => {
+      alert('🎉 Поздравляем! Вы прошли весь тренажёр!\n\nВсе ' + total + ' упражнений решены.');
+    }, 500);
+  }
 }
 
-function $(s){return document.querySelector(s);}
-function shuffle(a){var r=a.slice();for(var i=r.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=r[i];r[i]=r[j];r[j]=t;}return r;}
-function toast(msg){var t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show');},2600);}
-var observer=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');observer.unobserve(e.target);}});},{threshold:.08});
-function observe(root){(root||document).querySelectorAll('.rv:not(.in)').forEach(function(el){observer.observe(el);});}
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
 
-function refreshHeader(){
-  var n=solved.size,total=exTotal();
-  $('#hptext').textContent=n+'/'+total+' упражнений · тем '+TOPICS.filter(function(_,i){return topicDone(i);}).length+'/'+TOPICS.length;
-  $('#hpbar').style.width=(n/total*100)+'%';
-}
-function renderSyllabus(){
-  var box=$('#rows');box.innerHTML='';
-  TOPICS.forEach(function(t,i){
-    var done=topicDone(i),s=topicSolved(i);
-    var d=document.createElement('div');
-    d.className='row rv'+(done?' done':'');
-    d.innerHTML='<div class="rn">'+t.num+'</div><div><h4>'+t.title+'</h4><p>'+t.tag+'</p></div>'+
-      '<div class="rmeta"><span class="chip '+(s?'ok':'')+'">'+s+'/'+t.ex.length+' упр.</span>'+
-      '<span class="chip">⏱ '+t.minutes+' мин</span><span class="stamp">ЗАЧТЕНО ✔</span></div>'+
-      '<div class="arr">→</div>';
-    d.addEventListener('click',function(){openTopic(i);});
-    box.appendChild(d);
-  });
-  $('#sylsum').textContent=solved.size+' из '+exTotal()+' упражнений решено';
-  observe(box);
-}
-function refreshRail(){
-  var r=$('#rail');r.innerHTML='';
-  TOPICS.forEach(function(t,i){
-    var b=document.createElement('button');
-    b.textContent=t.num;b.title=t.title;
-    if(i===cur)b.classList.add('cur');
-    if(topicDone(i))b.classList.add('rdone');
-    b.addEventListener('click',function(){openTopic(i);});
-    r.appendChild(b);
-  });
-}
-function markSolved(id){
-  if(solved.has(id))return;
-  solved.add(id);save();refreshHeader();
-  if(cur!==null){
-    var chip=$('#tsolved');if(chip)chip.textContent=topicSolved(cur)+'/'+TOPICS[cur].ex.length;
-    if(topicDone(cur)){
-      var ch=document.querySelector('.ch-head');if(ch)ch.classList.add('done');
-      if(!toasted.has(cur)){toasted.add(cur);toast('Тема '+TOPICS[cur].num+' закрыта ✔');}
+function renderTopic(topic, index) {
+  const div = document.createElement('div');
+  div.className = 'topic';
+  div.id = 'topic-' + index;
+  let html = `
+    <h2>${topic.num}. ${escapeHtml(topic.title)}</h2>
+    <div class="topic-tag">${escapeHtml(topic.tag)}</div>
+    <div class="section">${topic.theory}</div>
+  `;
+  html += '<div class="section"><div class="section-title">🏋️ Упражнения</div>';
+  topic.exercises.forEach((ex, ei) => {
+    const id = index + 'x' + ei;
+    html += `<div class="exercise" id="ex-${id}">
+      <h3>Упражнение ${ei + 1} ${solved.has(id) ? '<span class="badge">✓ Решено</span>' : ''}</h3>
+      <div class="question">${ex.q.replace(/\n/g, '<br>')}</div>`;
+    if (ex.type === 'quiz') {
+      html += '<div class="options">';
+      ex.options.forEach((opt, oi) => {
+        html += `<div class="option" onclick="checkQuiz(${index}, ${ei}, ${oi})">${escapeHtml(opt)}</div>`;
+      });
+      html += '</div>';
+    } else if (ex.type === 'input') {
+      html += `<div class="input-row">
+        <input type="text" class="text-input" id="input-${id}" placeholder="Ваш ответ" onkeypress="if(event.key==='Enter') checkInput(${index}, ${ei})">
+        <button class="btn" onclick="checkInput(${index}, ${ei})">Проверить</button>
+      </div>`;
     }
-    refreshRail();
+    html += `<div class="feedback" id="fb-${id}"></div></div>`;
+  });
+  html += '</div>';
+  html += '<div class="section"><div class="section-title">🧠 Лайфхаки для запоминания</div><div class="hack-grid">';
+  topic.hacks.forEach(hack => {
+    html += `<div class="card" onclick="this.classList.toggle('flipped')">
+      <div class="card-front">${escapeHtml(hack.front)}<div class="card-hint">нажми</div></div>
+      <div class="card-back">${escapeHtml(hack.back)}</div>
+    </div>`;
+  });
+  html += '</div></div>';
+  if (topic.note) {
+    html += `<div class="note warn"><strong>📌 Запомни:</strong> ${escapeHtml(topic.note)}</div>`;
   }
-  if(solved.size===exTotal()&&!celebrated){celebrated=true;setTimeout(celebrate,700);}
-}
-function celebrate(){
-  $('#mtext').textContent='Все '+exTotal()+' упражнений пройдены. Базовый Python по metanit освоен!';
-  var ovl=$('#ovl');ovl.classList.add('show');
-  var colors=['#ffd43b','#4b8bbe','#3fb97f','#ff6b5e','#6ab0f3','#ffffff'];
-  for(var i=0;i<90;i++){
-    var c=document.createElement('div');c.className='conf';
-    c.style.left=Math.random()*100+'vw';c.style.background=colors[i%colors.length];
-    c.style.animationDuration=(2.4+Math.random()*2.2)+'s';c.style.animationDelay=(Math.random()*1.2)+'s';
-    c.style.width=(6+Math.random()*8)+'px';c.style.height=(9+Math.random()*10)+'px';
-    ovl.appendChild(c);
-  }
-  setTimeout(function(){ovl.querySelectorAll('.conf').forEach(function(x){x.remove();});},6000);
+  div.innerHTML = html;
+  container.appendChild(div);
 }
 
-function renderBlock(b){
-  var w=document.createElement('div');w.className='blk';
-  switch(b.t){
-    case 'p':w.innerHTML='<p>'+b.x+'</p>';break;
-    case 'h':w.innerHTML='<h4>'+b.x+'</h4>';break;
-    case 'list':w.innerHTML='<ul class="tick">'+b.items.map(function(i){return '<li>'+i+'</li>';}).join('')+'</ul>';break;
-    case 'note':
-      var ic={tip:'💡',warn:'⚠️',fact:'⭐'}[b.kind];
-      w.innerHTML='<div class="note '+b.kind+'"><span class="ic">'+ic+'</span><div><b>'+b.title+'</b><p>'+b.x+'</p></div></div>';break;
-    case 'table':
-      w.innerHTML='<div class="tblwrap"><table class="tbl"><tr>'+b.head.map(function(h){return '<th>'+h+'</th>';}).join('')+'</tr>'+
-        b.rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+c+'</td>';}).join('')+'</tr>';}).join('')+'</table></div>';break;
-    case 'code':
-      var outBtn=b.out?'<button class="cbtn" data-out>▶ что выведет?</button>':'';
-      var outDiv=b.out?'<div class="out">терминал ▸\n'+esc(b.out)+'</div>':'';
-      w.innerHTML='<div class="code"><div class="code-h"><span>'+b.title+'</span><div style="display:flex;gap:8px">'+outBtn+
-        '<button class="cbtn" data-copy>копировать</button></div></div><pre>'+hl(b.code)+'</pre>'+outDiv+'</div>';
-      break;
+function checkQuiz(topicIdx, exIdx, optIdx) {
+  const topic = topics[topicIdx];
+  const ex = topic.exercises[exIdx];
+  const id = topicIdx + 'x' + exIdx;
+  if (solved.has(id)) return;
+  const fb = document.getElementById('fb-' + id);
+  const options = document.querySelectorAll('#ex-' + id + ' .option');
+  if (optIdx === ex.answer) {
+    options[optIdx].classList.add('correct');
+    options.forEach(o => o.classList.add('disabled'));
+    fb.className = 'feedback show good';
+    fb.innerHTML = `<strong>✓ Верно!</strong><br>${escapeHtml(ex.explanation)}`;
+    solved.add(id);
+    updateProgress();
+    const badge = document.createElement('span');
+    badge.className = 'badge';
+    badge.textContent = '✓ Решено';
+    document.querySelector('#ex-' + id + ' h3').appendChild(badge);
+  } else {
+    options[optIdx].classList.add('wrong');
+    fb.className = 'feedback show bad';
+    fb.innerHTML = '<strong>✗ Не совсем.</strong> Попробуй ещё раз!';
+    setTimeout(() => {
+      options[optIdx].classList.remove('wrong');
+      fb.classList.remove('show');
+    }, 1500);
   }
-  return w;
 }
-document.addEventListener('click',function(e){
-  var cp=e.target.closest('[data-copy]');
-  if(cp){
-    var pre=cp.closest('.code').querySelector('pre');var txt=pre.innerText;
-    var ok=function(){cp.textContent='✓ скопировано';setTimeout(function(){cp.textContent='копировать';},1400);};
-    if(navigator.clipboard){navigator.clipboard.writeText(txt).then(ok).catch(ok);}else{ok();}
+
+function checkInput(topicIdx, exIdx) {
+  const topic = topics[topicIdx];
+  const ex = topic.exercises[exIdx];
+  const id = topicIdx + 'x' + exIdx;
+  if (solved.has(id)) return;
+  const input = document.getElementById('input-' + id);
+  const fb = document.getElementById('fb-' + id);
+  const userAnswer = input.value.trim();
+  if (!userAnswer) {
+    fb.className = 'feedback show bad';
+    fb.innerHTML = '<strong>⚠️</strong> Введите ответ!';
+    setTimeout(() => fb.classList.remove('show'), 1500);
     return;
   }
-  var ov=e.target.closest('[data-out]');
-  if(ov){
-    var out=ov.closest('.code').querySelector('.out');out.classList.toggle('show');
-    ov.textContent=out.classList.contains('show')?'▲ скрыть':'▶ что выведет?';
+  if (userAnswer === ex.answer) {
+    input.style.borderColor = '#4a8c5c';
+    input.style.background = '#dde8e0';
+    input.disabled = true;
+    fb.className = 'feedback show good';
+    fb.innerHTML = `<strong>✓ Верно!</strong><br>${escapeHtml(ex.explanation)}`;
+    solved.add(id);
+    updateProgress();
+    const badge = document.createElement('span');
+    badge.className = 'badge';
+    badge.textContent = '✓ Решено';
+    document.querySelector('#ex-' + id + ' h3').appendChild(badge);
+  } else {
+    input.style.borderColor = '#d85a4a';
+    input.style.background = '#f5e1dd';
+    fb.className = 'feedback show bad';
+    fb.innerHTML = '<strong>✗ Неверно.</strong> Попробуй ещё раз!';
+    setTimeout(() => {
+      input.style.borderColor = '#4a3828';
+      input.style.background = '#f7eed8';
+      fb.classList.remove('show');
+    }, 1500);
   }
-});
-
-var KIND={quiz:'ВИКТОРИНА',order:'ПОРЯДОК',match:'ПАРЫ',input:'ВВОД'};
-function exShell(ex,ti,ei){
-  var id=exId(ti,ei);var el=document.createElement('div');
-  var wasSolved=solved.has(id);
-  el.className='ex'+(wasSolved?' done':'');
-  el.innerHTML='<div class="ex-h"><span class="no">УПР '+(ei+1)+'/'+TOPICS[ti].ex.length+' · <span class="exst">'+(wasSolved?'✓ РЕШЕНО':'РЕШИ МЕНЯ')+'</span></span><span class="extype ex-k-'+ex.t+'">'+KIND[ex.t]+'</span></div><div class="ex-b"></div>';
-  return {id:id,el:el,body:el.querySelector('.ex-b'),done:function(){el.classList.add('done');el.querySelector('.exst').textContent='✓ РЕШЕНО';markSolved(id);}};
-}
-function feedback(body,good,why){
-  var fb=body.querySelector('.fb');
-  if(!fb){fb=document.createElement('div');body.appendChild(fb);}
-  fb.className='fb show '+(good?'good':'bad');
-  fb.innerHTML=good?'<b>✓ ВЕРНО</b>'+why:'<b>✗ НЕ СОВСЕМ</b>Попробуй ещё раз.';
-}
-function codeSnippet(body,code){
-  var c=document.createElement('div');c.className='code';
-  c.innerHTML='<div class="code-h"><span>задание.py</span></div><pre>'+hl(code)+'</pre>';
-  body.appendChild(c);
-}
-function renderQuiz(ex,s,ti,ei){
-  var body=s.body;
-  var q=document.createElement('div');q.className='q';q.innerHTML=ex.q;body.appendChild(q);
-  if(ex.code)codeSnippet(body,ex.code);
-  var letters=['А','Б','В','Г','Д'];
-  ex.opts.forEach(function(o,i){
-    var b=document.createElement('button');b.className='opt';
-    var key=document.createElement('span');key.className='key';key.textContent=letters[i];
-    var tx=document.createElement('span');tx.textContent=o;
-    b.appendChild(key);b.appendChild(tx);
-    b.addEventListener('click',function(){
-      if(s.el.classList.contains('done'))return;
-      if(i===ex.a){
-        b.classList.add('ok');body.querySelectorAll('.opt').forEach(function(x){x.disabled=true;});
-        feedback(body,true,ex.why);s.done();
-      }else{b.classList.add('no');setTimeout(function(){b.classList.remove('no');},450);feedback(body,false,'');}
-    });
-    body.appendChild(b);
-  });
-  if(solved.has(exId(ti,ei))){body.querySelectorAll('.opt').forEach(function(x,i){x.disabled=true;if(i===ex.a)x.classList.add('ok');});}
-}
-function renderInput(ex,s,ti,ei){
-  var body=s.body;
-  var q=document.createElement('div');q.className='q';q.textContent=ex.q;body.appendChild(q);
-  if(ex.code)codeSnippet(body,ex.code);
-  var row=document.createElement('div');row.className='ans-row';
-  var inp=document.createElement('input');inp.className='ans';inp.type='text';inp.placeholder=ex.ph||'ваш ответ';
-  var btn=document.createElement('button');btn.className='btn sm yellow';btn.textContent='Проверить';
-  row.appendChild(inp);row.appendChild(btn);body.appendChild(row);
-  function norm(v){return v.trim().toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ');}
-  function check(){
-    if(s.el.classList.contains('done'))return;
-    var okAns=ex.answers.some(function(a){return norm(a)===norm(inp.value);});
-    if(okAns){inp.classList.remove('nob');inp.classList.add('okb');inp.disabled=true;btn.disabled=true;feedback(body,true,ex.why);s.done();}
-    else{inp.classList.add('nob');setTimeout(function(){inp.classList.remove('nob');},450);feedback(body,false,'');}
-  }
-  btn.addEventListener('click',check);inp.addEventListener('keydown',function(e){if(e.key==='Enter')check();});
-  if(solved.has(exId(ti,ei))){inp.disabled=true;inp.classList.add('okb');btn.disabled=true;}
-}
-function renderOrder(ex,s,ti,ei){
-  var body=s.body;
-  var q=document.createElement('div');q.className='q';q.textContent=ex.q;body.appendChild(q);
-  var n=ex.items.length;
-  var col=document.createElement('div');col.className='ord-col';body.appendChild(col);
-  var pool=document.createElement('div');pool.className='pool';body.appendChild(pool);
-  var btns=document.createElement('div');btns.className='exbtns';
-  var chk=document.createElement('button');chk.className='btn sm yellow';chk.textContent='Проверить';
-  var rst=document.createElement('button');rst.className='linkbtn';rst.textContent='⟲ сбросить';
-  btns.appendChild(chk);btns.appendChild(rst);body.appendChild(btns);
-  var placed=Array(n).fill(null);
-  var poolItems=shuffle(ex.items.map(function(_,i){return i;}));
-  function isDone(){return s.el.classList.contains('done');}
-  function draw(){
-    col.innerHTML='';
-    for(var i=0;i<n;i++){
-      (function(i){
-        var sl=document.createElement('div');sl.className='slot'+(placed[i]!==null?' on':'');
-        var num=document.createElement('span');num.className='n';num.textContent=(i+1)+'.';
-        sl.appendChild(num);
-        if(placed[i]!==null){
-          var st=document.createElement('span');st.className='stxt';st.textContent=ex.items[placed[i]];
-          st.addEventListener('click',function(){if(isDone())return;poolItems.push(placed[i]);placed[i]=null;draw();});
-          sl.appendChild(st);
-        }else{var ph=document.createElement('span');ph.style.color='#5c6b84';ph.textContent='перемести сюда…';sl.appendChild(ph);}
-        col.appendChild(sl);
-      })(i);
-    }
-    pool.innerHTML='';
-    poolItems.forEach(function(idx){
-      var c=document.createElement('button');c.className='chipx';c.textContent=ex.items[idx];
-      c.addEventListener('click',function(){
-        if(isDone())return;var slot=placed.indexOf(null);if(slot===-1)return;
-        placed[slot]=idx;poolItems=poolItems.filter(function(x){return x!==idx;});draw();
-      });
-      pool.appendChild(c);
-    });
-    chk.disabled=placed.indexOf(null)!==-1;
-  }
-  draw();
-  chk.addEventListener('click',function(){
-    if(isDone())return;var ok=placed.every(function(v,i){return v===i;});
-    col.querySelectorAll('.slot').forEach(function(sl,i){sl.classList.remove('err','ok');sl.classList.add(ok?'ok':'err');});
-    if(ok){feedback(body,true,ex.why);s.done();}else{feedback(body,false,'');}
-  });
-  rst.addEventListener('click',function(){
-    if(isDone())return;placed=Array(n).fill(null);
-    poolItems=shuffle(ex.items.map(function(_,i){return i;}));draw();
-    var fb=body.querySelector('.fb');if(fb)fb.classList.remove('show');
-  });
-}
-var PAIRC=[['#3fb97f','rgba(63,185,127,.14)'],['#ff6b5e','rgba(255,107,94,.13)'],['#6ab0f3','rgba(106,176,243,.13)'],['#ffd43b','rgba(255,212,59,.13)']];
-function renderMatch(ex,s,ti,ei){
-  var body=s.body;
-  var q=document.createElement('div');q.className='q';q.textContent=ex.q;body.appendChild(q);
-  var grid=document.createElement('div');grid.className='mt';body.appendChild(grid);
-  var headL=document.createElement('div');headL.className='mh';headL.textContent='▸ элемент';
-  var headR=document.createElement('div');headR.className='mh';headR.textContent='▸ тип / пара';
-  grid.appendChild(headL);grid.appendChild(headR);
-  var rightOrder=shuffle(ex.right.map(function(_,i){return i;}));
-  var sel=null;var matched=new Set();var L=[];
-  ex.left.forEach(function(txt,i){
-    var b=document.createElement('button');b.textContent=txt;
-    b.addEventListener('click',function(){
-      if(b.classList.contains('locked')||s.el.classList.contains('done'))return;
-      L.forEach(function(x){x.classList.remove('sel');});
-      if(sel===i){sel=null;return;}sel=i;b.classList.add('sel');
-    });
-    grid.appendChild(b);L.push(b);
-  });
-  rightOrder.forEach(function(ri){
-    var b=document.createElement('button');b.textContent=ex.right[ri];
-    b.addEventListener('click',function(){
-      if(b.classList.contains('locked')||sel===null||s.el.classList.contains('done'))return;
-      if(ri===sel){
-        var pair=PAIRC[ri%PAIRC.length];
-        [L[sel],b].forEach(function(x){x.classList.remove('sel');x.classList.add('locked');x.style.borderColor=pair[0];x.style.background=pair[1];});
-        matched.add(ri);sel=null;
-        if(matched.size===ex.left.length){feedback(body,true,ex.why);s.done();}
-      }else{
-        var l=L[sel];b.classList.add('errm');l.classList.add('errm');
-        setTimeout(function(){b.classList.remove('errm');l.classList.remove('errm');},420);
-        sel=null;L.forEach(function(x){x.classList.remove('sel');});
-      }
-    });
-    grid.appendChild(b);
-  });
-}
-function renderExercise(ex,ti,ei){
-  var s=exShell(ex,ti,ei);
-  if(ex.t==='quiz')renderQuiz(ex,s,ti,ei);
-  else if(ex.t==='order')renderOrder(ex,s,ti,ei);
-  else if(ex.t==='match')renderMatch(ex,s,ti,ei);
-  else renderInput(ex,s,ti,ei);
-  return s.el;
 }
 
-function openTopic(i){
-  cur=i;$('#dashboard').style.display='none';$('#topicView').style.display='block';
-  $('#rail').style.display='';refreshRail();
-  var t=TOPICS[i];var v=$('#topicView');v.innerHTML='';
-  var back=document.createElement('button');back.className='back';back.textContent='← все темы';
-  back.addEventListener('click',goHome);v.appendChild(back);
-  var head=document.createElement('div');
-  head.className='ch-head rv'+(topicDone(i)?' done':'');
-  head.innerHTML='<div class="ch-num">'+t.num+'</div><div class="ch-tt"><h1>'+t.title+'</h1>'+
-    '<p class="tag">'+t.tag+'</p><div class="ch-chips"><span class="chip">⏱ '+t.minutes+' мин</span>'+
-    '<span class="chip">🏋 '+t.ex.length+' упр.</span>'+
-    '<span class="chip ok">✓ <b id="tsolved">'+topicSolved(i)+'/'+t.ex.length+'</b></span></div></div>';
-  v.appendChild(head);
-  var secs=[
-    {idx:'01',name:'Теория',build:function(){var c=document.createElement('div');t.theory.forEach(function(b){c.appendChild(renderBlock(b));});return c;}},
-    {idx:'02',name:'Практика',build:function(){var c=document.createElement('div');t.ex.forEach(function(ex,ei){c.appendChild(renderExercise(ex,i,ei));});return c;}},
-    {idx:'03',name:'Лайфхаки',build:function(){
-      var c=document.createElement('div');
-      var grid=document.createElement('div');grid.className='cards';
-      t.hacks.forEach(function(h){
-        var card=document.createElement('div');card.className='c3d';card.tabIndex=0;
-        card.innerHTML='<div class="c3d-in"><div class="face fr"><span class="qm">?</span><span class="ft">'+h.f+'</span><span class="hint">НАЖМИ</span></div><div class="face bk"></div></div>';
-        card.querySelector('.bk').textContent=h.b;
-        var flip=function(){card.classList.toggle('flip');};
-        card.addEventListener('click',flip);
-        card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();flip();}});
-        grid.appendChild(card);
-      });
-      c.appendChild(grid);
-      var n=document.createElement('div');n.className='note warn';
-      n.innerHTML='<span class="ic">📌</span><div><b>Запомни обязательно</b><p></p></div>';
-      n.querySelector('p').textContent=t.hackNote;
-      c.appendChild(n);return c;}},
-    {idx:'04',name:'Бонус',build:function(){var c=document.createElement('div');t.bonus.forEach(function(b){c.appendChild(renderBlock(b));});return c;}}
-  ];
-  secs.forEach(function(sec,si){
-    var wrap=document.createElement('div');wrap.className='sec rv';wrap.style.transitionDelay=(si*0.06)+'s';
-    var lab=document.createElement('div');lab.className='sec-label';
-    lab.innerHTML='<span class="sidx">'+sec.idx+'</span><span class="sname">'+sec.name+'</span>';
-    wrap.appendChild(lab);wrap.appendChild(sec.build());v.appendChild(wrap);
-  });
-  var nav=document.createElement('div');nav.className='pnav rv';
-  var prev=i>0?TOPICS[i-1]:null,next=i<TOPICS.length-1?TOPICS[i+1]:null;
-  var pb=document.createElement('button');pb.className='btn';
-  pb.innerHTML='<span class="pn-l">'+(prev?'← ТЕМА '+prev.num:'← НАЧАЛО')+'</span><span class="pn-t">'+(prev?prev.title:'К списку тем')+'</span>';
-  pb.addEventListener('click',function(){if(prev)openTopic(i-1);else goHome();});
-  var nb=document.createElement('button');nb.className='btn yellow next';
-  nb.innerHTML='<span class="pn-l">'+(next?'ТЕМА '+next.num+' →':'ФИНИШ →')+'</span><span class="pn-t">'+(next?next.title:'К списку тем')+'</span>';
-  nb.addEventListener('click',function(){if(next)openTopic(i+1);else goHome();});
-  nav.appendChild(pb);nav.appendChild(nb);v.appendChild(nav);
-  window.scrollTo({top:0});observe(v);
-}
-function goHome(){
-  cur=null;$('#topicView').style.display='none';$('#dashboard').style.display='block';
-  $('#rail').style.display='none';renderSyllabus();window.scrollTo({top:0});observe();
-}
-document.addEventListener('keydown',function(e){
-  if(cur===null||e.target.tagName==='INPUT')return;
-  if(e.key==='ArrowLeft'&&cur>0)openTopic(cur-1);
-  if(e.key==='ArrowRight'&&cur<TOPICS.length-1)openTopic(cur+1);
-});
-
-$('#logoHome').addEventListener('click',goHome);
-$('#startBtn').addEventListener('click',function(){
-  var first=TOPICS.findIndex(function(_,i){return !topicDone(i);});
-  openTopic(first===-1?0:first);
-});
-function doReset(){
-  solved.clear();celebrated=false;toasted.clear();save();refreshHeader();
-  if(cur!==null)openTopic(cur);else renderSyllabus();
-}
-$('#resetBtn').addEventListener('click',function(){
-  if(!confirm('Сбросить весь прогресс?'))return;doReset();toast('Прогресс сброшен');
-});
-$('#mClose').addEventListener('click',function(){$('#ovl').classList.remove('show');});
-$('#mAgain').addEventListener('click',function(){
-  $('#ovl').classList.remove('show');doReset();toast('Начинаем заново');
-});
-
-function typeTerminal(){
-  var total=exTotal();
-  var lines=[
-    {p:'>>>',t:'from metanit import course',cls:'cmd'},
-    {p:'>>>',t:'course.load("python-basics")',cls:'cmd'},
-    {p:'...',t:'загружено тем: '+TOPICS.length+' · упражнений: '+total,cls:'res'},
-    {p:'...',t:'источник: metanit.com/python/tutorial',cls:'res'},
-    {p:'...',t:'прогресс: '+solved.size+'/'+total,cls:'res'},
-    {p:'>>>',t:'start()  # выбери тему ниже',cls:'cmd'}
-  ];
-  var box=$('#termb');box.innerHTML='';
-  var li=0;
-  function nextLine(){
-    if(li>=lines.length){
-      var last=document.createElement('div');last.className='tl';
-      last.innerHTML='<span class="pr">&gt;&gt;&gt;</span><span class="caret"></span>';
-      box.appendChild(last);$('#termCta').classList.add('show');return;
-    }
-    var ln=lines[li];var div=document.createElement('div');div.className='tl';
-    var pr=document.createElement('span');pr.className='pr'+(ln.p==='...'?' alt':'');pr.textContent=ln.p;
-    var tx=document.createElement('span');tx.className='tx'+(ln.cls==='res'?' res':'');
-    div.appendChild(pr);div.appendChild(tx);box.appendChild(div);
-    var ci=0;var tick=setInterval(function(){
-      ci++;tx.textContent=ln.t.slice(0,ci);
-      if(ci>=ln.t.length){clearInterval(tick);li++;setTimeout(nextLine,170);}
-    },14);
-  }
-  nextLine();
-}
-
-refreshHeader();renderSyllabus();typeTerminal();observe();
+topics.forEach((topic, i) => renderTopic(topic, i));
+updateProgress();
 </script>
 </body>
 </html>
